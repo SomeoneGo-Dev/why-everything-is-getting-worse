@@ -1,40 +1,43 @@
 # Why Everything Is Getting Worse
 
-### The Price of Profit
+An interactive educational experience exploring private equity, corporate ownership, financial incentives, and how business decisions can affect the quality, affordability, and reliability of everyday products and services.
 
-An interactive educational website exploring private equity, leveraged buyouts, corporate incentives, and how financial decisions can affect businesses, employees, customers, and investors.
+## Explore the Experience
 
-## Explore the experience
+Discover how businesses are acquired, financed, managed, and sold—and how these decisions affect investors, employees, customers, and businesses themselves.
 
-- **20 interactive chapters** covering ownership, debt, financial incentives, and economic consequences.
-- **Leveraged buyout calculator** demonstrating how debt can magnify gains and losses.
-- **Five-year business simulation** with decisions involving pricing, staffing, quality, maintenance, financing, and shareholder distributions.
-- **Financial reports and comparisons** showing how different management strategies affect business performance.
-- **Research and case studies** supported by 17 sources.
+Rather than simply reading about economics, you can experiment with financial decisions and observe their potential consequences.
 
-## Educational approach
+## Interactive Features
 
-The experience examines both successful and unsuccessful private equity outcomes. It distinguishes financial mechanisms from management decisions and explores why different stakeholders may experience different consequences from the same transaction.
+- **Leveraged Buyout Calculator** — Explore how borrowed money can finance business acquisitions.
+- **Business Management Simulator** — Manage a fictional business over five years.
+- **Financial Decision-Making** — Adjust pricing, staffing, product quality, maintenance, financing, and shareholder distributions.
+- **Ownership Comparisons** — Examine differences between independent and private equity ownership.
+- **Financial Reports** — Track profitability, debt, customer loyalty, and business performance.
+- **Interactive Chapters** — Explore 20 individually navigable educational pages.
+- **Research and References** — Access 17 supporting sources.
 
-The simulation uses fictional businesses, illustrative financial assumptions, and simplified economic relationships. It does not predict real-world outcomes or provide financial advice.
+## Play Your Way
 
-Inspired by the Two Cents video *The Secret Reason Everything Is Getting Worse*, with additional research and original interactive educational content. References and simulation methodology are available within the website.
+There is no predetermined outcome. Your business can grow, struggle, improve, deteriorate, or fail depending on your decisions and financial circumstances.
 
-## Running the website
+The objective is not to demonstrate that private equity is inherently good or bad, but to explore how ownership structures, financial incentives, and management decisions can produce different outcomes.
 
-Open `index.html` in a modern web browser. The website is self-contained and requires no installation, server, or external software dependencies.
+## Research and Inspiration
 
-For GitHub Pages, deploy the `main` branch from the repository root.
+Inspired by *The Secret Reason Everything Is Getting Worse* by Two Cents (PBS), supplemented by independent research, academic studies, and real-world business examples.
 
-## Project structure
+## Educational Disclaimer
 
-```text
-index.html    Interactive website, styling, and simulation logic
-README.md     Project overview and documentation
-```
+This project is an independent educational experience. Its simulations use simplified economic models and illustrative financial figures. They are not intended to predict actual business performance or provide financial advice.
 
-## Version
+## Technical Information
 
-**2.0** — Chapter-based navigation, redesigned educational layouts, and separate business management and financial reporting screens.
+- Version 2.0
+- Built with HTML, CSS, and JavaScript
+- Browser-based
+- No downloads, installations, or accounts required
+- Free to access
 
 [0]
