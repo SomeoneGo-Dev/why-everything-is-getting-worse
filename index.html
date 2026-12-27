@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive, evidence-based explainer about leveraged buyouts and why familiar businesses can become more expensive or worse. Manage a fictional café chain and follow the money.">
+<title>Why Everything Is Getting Worse — The Price of Profit</title>
+<style>
+:root{--paper:#f7f3e9;--ink:#252c25;--muted:#666b60;--line:#d8d6c6;--white:#fffdf6;--forest:#24473a;--green:#4a7355;--sage:#dce7d7;--rust:#a24d38;--red:#8d3328;--pink:#f2d7ca;--gold:#d8a449;--shadow:0 14px 38px #243a2910;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.06;letter-spacing:-.035em}h1{font-size:clamp(3rem,7vw,6.2rem);margin:0 0 22px;max-width:840px}h2{font-size:clamp(2.3rem,4.5vw,3.8rem);margin-bottom:16px}h3{font-size:1.16rem;line-height:1.35;margin-bottom:8px}p{margin-bottom:1em}a{color:var(--forest);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #bb741d;outline-offset:4px}button,.button{border:none;border-radius:8px;background:var(--forest);color:#fff;font-weight:700;padding:12px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}button:hover:not(:disabled),.button:hover{background:#163b2b}button.secondary,.button.secondary{background:var(--white);color:var(--forest);border:1px solid var(--line)}button.secondary:hover:not(:disabled),.button.secondary:hover{background:var(--sage)}button.active{box-shadow:inset 0 0 0 2px var(--green);background:var(--sage);color:var(--forest)}button.danger{background:var(--red)}small,.small{font-size:.85rem;line-height:1.45;color:var(--muted)}strong{font-weight:750}.wrap{width:min(1150px,calc(100% - 48px));margin:auto}.narrow{width:min(770px,100%)}.skip{position:absolute;left:12px;top:-100px;z-index:100;background:white;padding:12px}.skip:focus{top:8px}.mast{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:#f7f3e9f5;backdrop-filter:blur(12px)}.mast .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:20px}.mark{font:700 1.1rem/1 Georgia,serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}.mark em{display:block;width:31px;height:31px;font:700 20px/31px system-ui;text-align:center;background:var(--forest);color:#fff;border-radius:50%;font-style:normal}.nav{display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap}.nav a{color:var(--muted);font-size:.84rem;font-weight:650;text-decoration:none}.nav a:hover{color:var(--forest)}.hero{padding:88px 0 72px;display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:750;font-size:.75rem;color:var(--rust);margin-bottom:14px}.lead{font-size:1.22rem;color:#495347;max-width:675px;line-height:1.65}.heroActions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 19px}.hero-note{font-size:.84rem;color:var(--muted);margin:0}
+.receipt-area{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;align-items:center}.receipt{background:var(--white);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:24px 18px 21px;position:relative;min-height:270px}.receipt:first-child{transform:rotate(-3deg)}.receipt:last-child{transform:rotate(3deg) translateY(20px);background:#fffaf3}.receipt .logo{font:700 1.06rem Georgia,serif;text-align:center;border-bottom:1px dashed var(--line);padding-bottom:15px;margin-bottom:13px}.receipt .time{font-size:.72rem;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:13px}.receipt .rline{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;gap:5px;padding:5px 0}.receipt .total{display:flex;justify-content:space-between;padding:12px 0 4px;border-top:1px dashed var(--line);margin-top:10px;font-weight:800;font-size:1rem}.receipt .rating{font-size:.77rem;margin-top:15px;color:var(--muted);line-height:1.4}.receipt .rating b{display:block;color:var(--ink)}.receipt .green{color:var(--green)}.receipt .red{color:var(--red)}.receipt .cut{display:block;color:var(--red);font-size:.75rem;margin-top:2px}.hero-foot{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;background:#eaece0}.hero-foot .wrap{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.9rem}.hero-foot strong{color:var(--forest)}
+section{padding:78px 0;border-bottom:1px solid var(--line)}.sectionIntro{margin-bottom:29px}.sectionIntro p{max-width:750px;color:var(--muted);margin-bottom:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}.panel.flush{padding:0;overflow:hidden}.figureLabel{font-weight:750;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:12px}.subhead{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px}.subhead h3{margin:0}.tag{font-size:.75rem;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--sage);color:var(--forest)}.tag.warn{background:var(--pink);color:var(--red)}.key{padding:18px 21px;border-left:4px solid var(--gold);background:#eee9d9;border-radius:0 12px 12px 0;margin-top:22px;line-height:1.55}.key p:last-child,.panel p:last-child{margin-bottom:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stake{border-top:3px solid var(--green);padding:17px 0}.stake h3{font-size:1rem}.stake p{font-size:.9rem;color:var(--muted);margin-bottom:0}.stake.customer{border-color:var(--rust)}.stake.bank{border-color:var(--gold)}.story{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}.story-visual{background:var(--forest);color:white;padding:26px;border-radius:var(--radius);box-shadow:var(--shadow)}.story-visual h3{font:400 2rem/1.15 Georgia,serif;color:#fff}.store{border:1px solid #ffffff4d;border-radius:9px;background:#1b382e;overflow:hidden;margin:15px 0 18px}.store-sign{font:700 .9rem Georgia,serif;letter-spacing:.08em;color:#fff7da;background:#a24d38;text-align:center;padding:12px 4px}.awning{display:flex;height:21px}.awning i{flex:1;background:#fae5b9}.awning i:nth-child(even){background:#ab513b}.store-inner{display:flex;padding:15px;gap:12px;align-items:stretch;min-height:90px}.window{flex:2;background:#e2a64e;color:#392f23;border:5px solid #d5cbb4;display:flex;align-items:center;justify-content:center;text-align:center;font:700 .8rem/1.35 Georgia,serif;border-radius:3px}.door{flex:1;background:#859a7b;border:4px solid #d5cbb4;display:flex;align-items:center;justify-content:end;padding:7px;color:#24362a;font-size:.8rem}.store-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.store-metrics div{border-top:1px solid #ffffff42;padding:8px 0}.store-metrics b{display:block;font-size:1.36rem;color:#fff}.store-metrics span{color:#d9e3d9;font-size:.8rem}
+.money-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.source-stack{display:flex;flex-direction:column;gap:9px}.money-box{border:1px solid var(--line);border-radius:9px;padding:14px;background:var(--paper)}.money-box b{display:block;font-size:1.48rem;color:var(--forest);line-height:1.3}.money-box.loan{border-left:4px solid var(--rust)}.money-box.equity{border-left:4px solid var(--green)}.money-box.dest{border-left:4px solid var(--gold)}.money-box span{display:block;font-size:.8rem;color:var(--muted)}.arrow{font-size:1.45rem;color:var(--muted);font-weight:700}.fundingbar{height:20px;display:flex;border-radius:5px;overflow:hidden;margin:19px 0 7px;background:#ece8db}.fundingbar .debt{background:var(--rust);transition:width .15s}.fundingbar .equity{background:var(--green);transition:width .15s}.fundinglegend{display:flex;justify-content:space-between;font-size:.8rem;gap:10px;color:var(--muted)}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.control{margin-bottom:16px}.control label{display:flex;gap:10px;justify-content:space-between;font-size:.91rem;font-weight:700;align-items:baseline}.control output{font-variant-numeric:tabular-nums;color:var(--forest);font-weight:800;white-space:nowrap}.control input[type=range]{width:100%;margin:7px 0 1px;accent-color:var(--forest);cursor:pointer}.control small{display:block}.control select{width:100%;margin-top:6px;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:9px 10px;color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}.metrics>div{padding:12px;background:var(--white);min-width:0}.metrics span{display:block;font-size:.75rem;font-weight:650;color:var(--muted);line-height:1.25}.metrics b{display:block;color:var(--forest);font-size:clamp(1.05rem,2.4vw,1.7rem);line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#lab{background:#e8eadd}.sim-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:14px}.sim-head h2{margin-bottom:8px}.sim-head p{max-width:710px;margin-bottom:0;color:var(--muted)}.yearStatus{min-width:180px;border-radius:10px;background:var(--forest);color:white;padding:16px 20px}.yearStatus small{color:#d2e1d5;display:block}.yearStatus b{font:400 1.85rem Georgia,serif}.sim-top{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}.stat{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 15px;min-width:0}.stat span{display:block;font-size:.8rem;color:var(--muted);font-weight:650}.stat b{display:block;font-size:clamp(1.25rem,3vw,1.85rem);font-variant-numeric:tabular-nums;line-height:1.4;color:var(--forest);overflow-wrap:anywhere}.stat small{display:block;font-size:.75rem}.sim-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:16px;align-items:start}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.presets button{font-size:.8rem;padding:8px 10px}.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.sim-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.sim-actions button{flex:1}.sim-actions button:first-child{flex:2}.simMessage{margin:15px 0 0;background:var(--sage);border-radius:8px;padding:12px;color:var(--forest);font-size:.88rem;min-height:46px}.simMessage.warn{background:var(--pink);color:var(--red)}.preview-table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}.preview-table td,.preview-table th{padding:6px 0;border-bottom:1px solid var(--line);text-align:left}.preview-table td:nth-child(2),.preview-table th:nth-child(2){text-align:right}.preview-table tr.major td{font-weight:750;color:var(--ink);border-bottom:2px solid var(--line)}.preview-table tr.total td{font-weight:800;font-size:1.04rem;color:var(--forest)}.negative{color:var(--red)!important}.barstack{margin-top:20px}.indicator{margin:10px 0}.indicator .row{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:700}.indicator .track{height:8px;background:#e3dfd2;border-radius:3px;overflow:hidden;margin-top:4px}.indicator .track i{display:block;height:100%;background:var(--green);transition:width .15s}.indicator .track i.down{background:var(--rust)}.chartpanel{margin-top:15px}.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chart{min-width:0}.chart h3{font-size:1rem}.bars{display:flex;align-items:stretch;gap:8px;min-height:150px;height:170px;padding:10px 0 0;border-bottom:1px solid var(--line)}.bar-group{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}.bar-pair{display:flex;gap:3px;width:100%;max-width:60px;height:100%;align-items:flex-end;justify-content:center}.bar-pair i{display:block;width:42%;border-radius:4px 4px 0 0;background:var(--green);min-height:0}.bar-pair i.alt{background:var(--rust)}.bar-pair i.base{background:#a3ad9c}.x{font-size:.72rem;color:var(--muted);padding-top:4px}.chartLegend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:11px}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:15px}.history{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.82rem;font-variant-numeric:tabular-nums}.history th,.history td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}.history th{font-weight:750;background:#eeeee4;color:var(--muted)}.history th:first-child,.history td:first-child{text-align:left}.history tr:last-child td{border-bottom:0}.empty{padding:14px 0;color:var(--muted);font-size:.9rem}.results{border-radius:12px;background:#eaf1e4;padding:20px;margin-top:16px;border:1px solid #c4d0be}.results.warn{background:var(--pink);border-color:#ddb4a5}.results h3{font:400 1.6rem Georgia,serif}.results .metrics{margin:10px 0}.results p:last-child{margin:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.compare .panel{border-top:4px solid var(--rust)}.compare .panel.better{border-top-color:var(--green)}.compare .panel .eyebrow{margin-bottom:10px}.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:25px}.case{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px}.case .big{font:400 2.8rem/1 Georgia,serif;color:var(--forest);margin:0 0 12px;display:block}.case p{font-size:.95rem;color:var(--muted);margin-bottom:12px}.case .tiny{font-size:.75rem;color:var(--muted)}.case h3{margin-bottom:6px}.case a{font-size:.84rem}.cite{font-size:.72em;vertical-align:super;line-height:0;text-decoration:none;font-weight:750;color:var(--rust);margin-left:2px}.factors{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}.factors>div{background:var(--white);padding:21px}.factors h3{margin-bottom:5px}.factors p{color:var(--muted);font-size:.95rem;margin-bottom:0}.conclusion{background:var(--forest);color:white;padding:66px 0}.conclusion h2{color:white}.conclusion p{color:#e3eadf;font-size:1.08rem;max-width:750px}.conclusion .takeaway{border-top:1px solid #ffffff45;padding-top:25px;margin-top:25px;font:400 1.7rem/1.35 Georgia,serif;max-width:850px;color:white}.conclusion a{color:white}.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px}.glossary div{border-bottom:1px solid var(--line);padding:0 0 14px}.glossary dt{font-weight:800}.glossary dd{margin:2px 0 0;color:var(--muted);font-size:.93rem}details{border:1px solid var(--line);border-radius:9px;margin:12px 0;background:var(--white);padding:12px 15px}summary{cursor:pointer;font-weight:750}details p,details ul{font-size:.9rem;color:var(--muted);margin:10px 0 0}details li{margin-bottom:5px}.sources{padding-left:26px;font-size:.92rem}.sources li{margin-bottom:15px;padding-left:3px}.sources span{color:var(--muted);display:block;font-size:.87rem}.sources a{overflow-wrap:anywhere}.footer{padding:26px 0 38px;color:var(--muted);font-size:.83rem}.signature{display:block;text-align:right;color:var(--forest);font-size:.9rem;font-family:monospace}.mobileOnly{display:none}
+@media(max-width:890px){.hero{grid-template-columns:1fr;gap:28px;padding:58px 0 50px}.receipt-area{max-width:460px;margin:0 10px 25px}.receipt{min-height:230px}.split,.story,.sim-grid{grid-template-columns:1fr}.mast .wrap{gap:12px}.nav{gap:15px}.hero h1{max-width:800px}.sim-top{grid-template-columns:repeat(2,1fr)}section{padding:55px 0}.grid3{grid-template-columns:1fr}.stake{padding:13px 0 8px}}@media(max-width:560px){.wrap{width:calc(100% - 28px)}.mast .wrap{display:block;padding:10px 0;min-height:auto}.mark{font-size:1rem;margin-bottom:8px}.mark em{width:25px;height:25px;line-height:25px;font-size:16px}.nav{padding-bottom:3px;gap:17px}.nav a{font-size:.82rem}html{scroll-padding-top:104px}.hero{padding-top:40px}.hero h1{font-size:3.05rem}.lead{font-size:1.06rem}.receipt-area{gap:4px;margin:0 4px 18px}.receipt{padding:17px 11px;min-height:242px}.receipt .logo{font-size:.9rem}.receipt .rline{font-size:.74rem}.hero-foot .wrap{gap:3px}.panel{padding:17px}.money-flow{gap:5px}.money-box{padding:10px}.money-box b{font-size:1.22rem}.money-box span{font-size:.73rem}.metrics{grid-template-columns:repeat(3,1fr)}.metrics>div{padding:9px}.metrics b{font-size:1.12rem}.controls-grid,.compare,.case-grid,.chartgrid,.factors,.glossary{grid-template-columns:1fr}.sim-top{gap:6px}.stat{padding:10px}.sim-head{align-items:start}.yearStatus{min-width:100%}.sim-actions{flex-direction:column}.sim-actions button{width:100%}.barstack{margin-top:16px}.conclusion{padding:52px 0}.case{padding:18px}.chartgrid{gap:20px}.heroActions .button{flex:1;white-space:nowrap}.history{font-size:.77rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media print{.mast,.heroActions,.sim-actions,.presets,button,input[type=range]{display:none!important}body{background:white}.wrap{width:100%}.hero,section{padding:25px 0}.panel,.receipt,.story-visual{box-shadow:none}.receipt{transform:none!important}.sim-grid,.split{display:block}.panel{break-inside:avoid; margin-bottom:12px}h2{font-size:2rem}.footer{padding:10px 0}}
+</style>
+<style>/* Chapter reader, version 2. All scenes share navigation, not a continuous article. */
+html{scroll-padding-top:90px}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper)}
+[hidden]{display:none!important}
+.reader-main{flex:1;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reader-mast{position:sticky;top:0;background:var(--paper);z-index:30;border-bottom:1px solid var(--line)}
+.reader-mast .reader-top{min-height:62px;display:grid;grid-template-columns:1fr minmax(220px,370px) 1fr;gap:24px;align-items:center;padding:10px 0}
+.reader-mast .mark{font-size:1.16rem;justify-self:start}
+.reader-shortcuts{display:flex;gap:16px;justify-content:flex-end;align-items:center}
+.reader-shortcuts a{font-size:.84rem;font-weight:650;color:var(--muted);text-decoration:none;white-space:nowrap}
+.reader-shortcuts a:hover{color:var(--forest);text-decoration:underline}
+.chapter-picker{min-width:0}
+.chapter-picker select{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:9px 12px;font-size:.88rem;text-overflow:ellipsis;cursor:pointer}
+.reader-progress{height:3px;background:#e0ddcf}
+.reader-progress>div{height:100%;background:var(--forest);width:5%;transition:width .2s ease}
+.reader-footer{position:sticky;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 30px #252c2508}
+.page-controls{min-height:68px;padding:9px 0;display:grid;grid-template-columns:145px 1fr 145px;align-items:center;gap:15px}
+.turn-button{min-height:46px;width:100%;border-radius:7px;gap:12px}
+.turn-button span[aria-hidden]{font-size:1.3rem;font-weight:400;line-height:1}
+.page-position{text-align:center;overflow:hidden;line-height:1.3}
+.page-position span{font-size:.73rem;display:block;color:var(--muted);font-variant-numeric:tabular-nums}
+.page-position strong{display:block;color:var(--forest);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapter{border:0;padding:0;min-height:calc(100vh - 135px);min-height:calc(100dvh - 135px);display:flex;align-items:center}
+.chapter-inner{padding:clamp(26px,5vh,64px) 0}
+.chapter .chapter{min-height:auto}
+.chapter h2{font-size:clamp(2.5rem,5.3vw,4.5rem);max-width:960px}
+.chapter h2:focus,.chapter h1:focus{outline:none}
+.chapter h2:focus-visible,.chapter h1:focus-visible{outline:2px solid #bb741d;outline-offset:6px}
+.chapter .sectionIntro,.edition-heading{margin-bottom:clamp(23px,3.5vw,38px)}
+.chapter .sectionIntro p,.edition-heading p{font-size:1.08rem;max-width:820px;color:var(--muted);margin-bottom:0}
+.chapter .body-copy{border:none;background:none;padding:0;margin:0 0 18px;line-height:1.65}
+.chapter .body-copy strong{font-weight:800}
+.pull{font:400 clamp(1.5rem,2.5vw,2.1rem)/1.3 Georgia,serif;color:var(--forest);border-left:3px solid var(--gold);padding-left:19px;margin:22px 0 0;max-width:850px}
+.cover-chapter{background:var(--paper)}
+.cover-chapter .chapter-inner{padding:36px 0}
+.cover-chapter .hero{padding:30px 0 55px;grid-template-columns:1.2fr .8fr;gap:60px}
+.cover-chapter .hero h1{font-size:clamp(3.15rem,7.7vw,6.4rem);max-width:720px}
+.cover-chapter .hero-foot{background:none;padding:18px 0;border-bottom:0}
+.cover-chapter .hero-foot .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.cover-chapter .receipt-area{max-width:none}
+.story-chapter .story{gap:45px;align-items:center}
+.story-chapter .story-visual{padding:30px;max-width:520px;border-radius:3px;box-shadow:none}
+.story-chapter .store{border-radius:0}
+.story-chapter .panel{background:none;border:0;box-shadow:none;border-radius:0;padding:0!important}
+.story-chapter .preview-table{font-size:1rem}
+.story-chapter .preview-table td{padding:10px 0}
+.definition-layout{display:grid;grid-template-columns:1fr .9fr;gap:clamp(30px,7vw,90px);align-items:center}
+.ownership-sketch{background:var(--sage);padding:27px 25px 30px;min-width:0;position:relative}
+.pool{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pool span{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--white);border:1px solid #c5d0bf;border-radius:2px;padding:13px 5px;font-size:.87rem;font-weight:700;line-height:1.3;color:var(--forest)}
+.connector{height:47px;display:flex;justify-content:center;align-items:center;position:relative;color:var(--forest)}
+.connector:before{content:"";position:absolute;width:2px;top:0;bottom:0;background:var(--forest)}
+.connector:after{content:"";position:absolute;bottom:0;width:8px;height:8px;border-right:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:rotate(45deg)}
+.connector span{position:relative;background:var(--sage);padding:0 7px;margin-left:105px;font-size:.72rem}
+.fund-node{background:var(--forest);color:#fff;padding:19px;text-align:center;font:700 1.3rem Georgia,serif}
+.branch{display:flex;gap:12px}
+.branch>div{width:50%;padding:15px 10px;background:var(--white);border:1px solid #becdb8;text-align:center}
+.branch b,.branch small{display:block}
+.branch b{font-size:.9rem;color:var(--forest)}
+.branch small{font-size:.73rem;margin-top:5px}
+.definition-copy{font-size:1.16rem;line-height:1.7}
+.definition-copy strong{display:block;font:400 1.8rem/1.23 Georgia,serif;color:var(--forest);margin-bottom:14px}
+.financial-spread{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.deal-controls{padding-right:28px;border-right:1px solid var(--line)}
+.deal-controls .tag{background:none;border:1px solid var(--line);color:var(--muted)}
+.deal-controls .metrics,.deal-controls .metrics>div{background:none}
+.deal-controls .metrics{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;gap:0}
+.deal-controls .metrics>div+div{border-left:1px solid var(--line)}
+.deal-controls .metrics>div{padding:9px 11px}
+.deal-controls .control{margin-bottom:13px}
+.money-document{background:var(--white);padding:28px;border-top:4px solid var(--forest);border-bottom:1px solid var(--line);position:relative;box-shadow:0 7px 20px #252c2508}
+.money-document h3{font:400 1.6rem/1.2 Georgia,serif}
+.money-document .money-box{border-radius:2px;border-top:0;border-bottom:0;border-right:0;background:#f0ede2}
+.money-document .fundingbar{border-radius:0;height:23px;margin:25px 0 9px}
+.money-document .money-flow{gap:12px}
+.ownership-spread{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,70px);align-items:center}
+.risk-diagram{background:var(--sage);padding:24px;display:flex;flex-direction:column;align-items:stretch;color:var(--forest);min-width:0}
+.risk-top{display:flex;gap:14px}
+.risk-top>div{flex:1;text-align:center;padding:15px 6px;background:var(--white);border-bottom:3px solid var(--green);min-width:0}
+.risk-top>div:last-child{border-bottom-color:var(--rust)}
+.risk-top small,.risk-diagram small{display:block;font-size:.8rem;line-height:1.35;margin-top:5px}
+.risk-branches{height:28px;margin:0 25%;border-left:1.5px solid var(--forest);border-right:1.5px solid var(--forest);border-bottom:1.5px solid var(--forest);position:relative}
+.risk-branches:after{content:"";position:absolute;top:100%;height:15px;left:50%;border-left:1.5px solid var(--forest)}
+.risk-middle{margin-top:15px;text-align:center;border:1px solid var(--green);background:#f6f8f0;padding:15px}
+.risk-stem{height:26px;width:1px;background:var(--forest);margin:auto;position:relative}
+.risk-stem:after{content:"";position:absolute;bottom:0;left:-3px;width:7px;height:7px;border-right:1.5px solid var(--forest);border-bottom:1.5px solid var(--forest);transform:rotate(45deg)}
+.risk-company{background:var(--forest);color:white;text-align:center;padding:19px}
+.risk-company b{font:700 1.26rem Georgia,serif}
+.risk-company small{color:#e0eadf}
+.risk-bottom{background:var(--white);padding:12px 6px;font-size:.78rem;text-align:center;border-top:1px solid var(--line)}
+.debt-explainer{font-size:1.01rem}
+.debt-explainer p{margin:0 0 12px}
+.debt-explainer .body-copy{margin-bottom:20px}
+.leverage-figure{margin:10px 0 25px}
+.leverage-row{display:grid;grid-template-columns:168px minmax(0,1fr) 120px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.outcome-name b{font-size:1.18rem;display:block}
+.outcome-name span{font-size:.86rem;color:var(--muted)}
+.stacked-example{display:flex;align-items:stretch;min-height:56px;gap:2px}
+.stacked-example>div{display:flex;align-items:center;justify-content:center;padding:11px;font-size:.9rem;text-align:center;font-weight:750;line-height:1.3;color:white}
+.stacked-example .borrowed{background:var(--rust)}
+.stacked-example .own{background:var(--forest)}
+.stacked-example .missing-equity{background:transparent;color:var(--muted);border:1px dashed #b9b9ac}
+.leverage-original .stacked-example,.leverage-row:last-of-type .stacked-example{width:75%}
+.return-num{font:400 2.7rem/1 Georgia,serif;color:var(--forest);text-align:right}
+.return-num.loss{color:var(--red)}
+.return-num small{display:block;font:.72rem/1.3 system-ui;color:var(--muted);margin-top:6px}
+.leverage-figure figcaption{font-size:.8rem;color:var(--muted);margin-top:11px}
+.leverage-note{max-width:900px;font-size:1.08rem}
+.path-spread{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:26px}
+.path-story{padding:31px 34px 31px 0}
+.path-story+ .path-story{border-left:1px solid var(--line);padding:31px 0 31px 34px}
+.path-story .eyebrow{display:block;letter-spacing:.06em;font-size:.81rem;color:var(--rust);margin-bottom:30px}
+.path-story h3{font:400 clamp(1.9rem,4vw,3.3rem)/1.08 Georgia,serif;color:var(--forest);max-width:440px;margin:0 0 18px}
+.path-story:last-child h3{color:var(--red)}
+.path-story p{font-size:1.06rem;max-width:470px}
+.path-story strong{display:block;margin-top:20px}
+.path-question{margin:28px auto 0;font:400 clamp(1.35rem,2.6vw,2rem)/1.25 Georgia,serif;color:var(--forest);max-width:820px;text-align:center}
+.recap-spread{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,78px);align-items:center}
+.recap-visual{min-height:370px;background:#e9dfcc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:27px}
+.recap-person{width:100%;max-width:290px;padding:16px 25px;background:var(--white);border:1px solid #d5c6ac;text-align:center}
+.recap-person span{display:block;font-size:.8rem;color:var(--muted)}
+.recap-person strong{font:400 1.6rem Georgia,serif;color:var(--rust);display:block}
+.recap-person.owner strong{color:var(--forest)}
+.recap-business{width:100%;max-width:290px;background:var(--rust);color:#fff;text-align:center;padding:26px 13px;box-shadow:0 8px 0 #a24d3830}
+.recap-business b{font:400 1.65rem Georgia,serif;display:block}
+.recap-business small{color:#fff;display:block;margin-top:5px}
+.recap-arrow{height:45px;width:2px;background:var(--rust);position:relative}
+.recap-arrow:after{content:"";width:8px;height:8px;position:absolute;left:-3px;bottom:0;border-right:2px solid var(--rust);border-bottom:2px solid var(--rust);transform:rotate(45deg)}
+.recap-arrow span{position:absolute;left:14px;top:10px;white-space:nowrap;font-size:.78rem;color:var(--red)}
+.recap-copy p{font-size:1rem;margin-bottom:13px}
+.recap-copy .body-copy{font-size:1.1rem;margin-bottom:21px}
+.lab-chapter,.ledger-chapter{background:#e8eadd;align-items:flex-start}
+.lab-chapter .chapter-inner,.ledger-chapter .chapter-inner{padding:25px 0 30px}
+.lab-chapter .sim-head{margin-bottom:9px;align-items:center}
+.lab-chapter .sim-head h2{font-size:clamp(2.5rem,4.3vw,3.75rem)}
+.lab-chapter .sim-head p{font-size:.93rem;margin:0;max-width:680px}
+.lab-chapter .yearStatus{border-radius:4px;padding:12px 17px}
+.lab-chapter .sim-top{gap:0;margin:15px 0;background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lab-chapter .stat{border:0;border-radius:0;box-shadow:none;padding:9px 13px}
+.lab-chapter .stat+.stat{border-left:1px solid var(--line)}
+.lab-chapter .stat b{font-size:1.57rem}
+.lab-chapter .sim-grid{gap:22px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.lab-chapter .sim-grid>.panel{box-shadow:none;border-radius:3px;padding:18px}
+.lab-chapter .control{margin-bottom:11px}
+.lab-chapter .control small{font-size:.75rem}
+.lab-chapter .control label{font-size:.84rem}
+.lab-chapter .presets{margin:0 0 13px}
+.lab-chapter .sim-grid .preview-table{font-size:.83rem}
+.lab-chapter .sim-grid .preview-table td{padding:5px 0}
+.lab-chapter .barstack{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.lab-chapter .indicator{margin:0}
+.lab-chapter .indicator .row{font-size:.72rem}
+.lab-chapter .simMessage{font-size:.79rem;margin-top:10px;padding:10px;min-height:0}
+.lab-chapter .sim-actions{margin-top:9px}
+.game-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.game-links a{font-weight:650;font-size:.87rem}
+.ledger-chapter .panel{box-shadow:none;border-radius:3px;background:var(--white)}
+.ledger-chapter .results{margin-top:0;margin-bottom:16px;border-radius:3px}
+.ledger-chapter .chartpanel{margin-top:0}
+.ledger-chapter .edition-heading{margin-bottom:20px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--forest);gap:32px;margin:64px 0 25px}
+.time-entry{position:relative;padding-top:30px}
+.timeline-dot{position:absolute;left:0;top:-9px;width:16px;height:16px;border:4px solid var(--paper);background:var(--forest);outline:1.5px solid var(--forest);border-radius:50%}
+.time-entry h3{font:400 1.65rem/1.15 Georgia,serif;color:var(--forest)}
+.time-entry p{font-size:1rem;color:var(--muted);margin-bottom:0}
+.history-note{max-width:820px;font-size:1.07rem}
+.evidence-spread{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:10px 0 28px;align-items:start}
+.evidence-story{padding:20px 0 0;border-top:2px solid var(--forest)}
+.evidence-story .big{font:400 clamp(3.5rem,9.2vw,7.8rem)/.9 Georgia,serif;color:var(--forest);display:block;letter-spacing:-.06em;margin-bottom:20px}
+.evidence-story h3{font-size:1.1rem;margin-bottom:11px}
+.evidence-story p{font-size:1.02rem;max-width:510px;color:var(--ink);margin-bottom:15px}
+.evidence-story a{font-size:.9rem;color:var(--forest)}
+.evidence-story .tiny{font-size:.79rem;color:var(--muted);margin-top:6px}
+.health-chapter .evidence-story .big{color:var(--rust)}
+.research-note{max-width:920px;font-size:1.02rem;padding-top:22px!important;border-top:1px solid var(--line)!important}
+.employment-spread .evidence-story:first-child .big{font-size:clamp(3.25rem,6.5vw,6rem);white-space:nowrap}
+.case-contrast{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:40px 0 26px}
+.case-report{padding:0;border-top:5px solid var(--forest)}
+.case-report:last-child{border-top-color:var(--rust)}
+.case-report h3{font:400 clamp(1.65rem,3.5vw,2.65rem)/1.13 Georgia,serif;margin:20px 0}
+.case-report p{font-size:1.12rem;line-height:1.7}
+.diagnosis-spread{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(27px,6vw,70px);align-items:center}
+.diagnosis-visual{border-top:6px solid var(--rust);background:#ede7d7;padding:38px 30px;color:var(--ink);min-height:305px}
+.diagnosis-visual>span:first-child{font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;color:var(--rust);font-weight:800}
+.diagnosis-visual strong{font:400 clamp(2.3rem,4.8vw,4.2rem)/1.07 Georgia,serif;display:block;margin:22px 0}
+.diagnosis-rule{display:block;height:1px;background:#c8bfab;margin-bottom:20px;width:100%}
+.diagnosis-visual p{font-size:1.16rem}
+.diagnosis-text p,.response-text p{margin-bottom:12px;font-size:1rem}
+.response-spread{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,7vw,90px);align-items:start}
+.response-question{border-top:5px solid var(--forest)}
+.response-question h3{font:400 2rem/1.2 Georgia,serif;margin:20px 0 24px}
+.intervention{border-bottom:1px solid var(--line);padding:13px 0}
+.intervention strong{display:block;font-size:1.05rem;color:var(--forest)}
+.intervention span{font-size:.82rem;color:var(--muted)}
+.response-note{margin-top:20px!important;border-top:1px solid var(--line)!important;padding-top:20px!important}
+.closing-chapter{background:var(--forest);color:white}
+.closing-chapter .chapter-inner{padding:60px 0}
+.closing-copy h2{font-size:clamp(3rem,6.5vw,5.8rem);color:white;margin-bottom:30px;max-width:1030px}
+.closing-copy p{max-width:790px;font-size:1.12rem;color:#e3eadf}
+.closing-copy .takeaway{font:400 clamp(1.6rem,3.1vw,2.5rem)/1.3 Georgia,serif;max-width:950px;margin:28px 0;border-top:1px solid #fff6;padding-top:25px;color:white}
+.reference-chapter{align-items:flex-start}
+.reference-chapter .chapter-inner{max-width:950px}
+.reference-chapter .glossary{gap:16px 36px}
+.reference-chapter .glossary dt{font-size:1.1rem}
+.reference-chapter .glossary dd{font-size:1rem}
+.reference-chapter>div>ul{padding-left:23px}
+.reference-chapter>div>ul li{margin-bottom:13px}
+.reference-chapter .sources{line-height:1.55}
+.reference-chapter .signature{margin-top:22px}
+@media(max-width:950px){
+ .reader-mast .reader-top{grid-template-columns:1fr minmax(150px,310px);gap:12px}
+ .reader-shortcuts{display:none}
+ .cover-chapter .hero{gap:30px;grid-template-columns:1fr .8fr}
+ .cover-chapter .hero h1{font-size:clamp(3.1rem,7.5vw,5.4rem)}
+ .story-chapter .story{gap:28px;grid-template-columns:1fr 1fr}
+ .financial-spread{gap:25px}
+ .deal-controls{padding-right:16px}
+ .money-document{padding:19px}
+ .lab-chapter .sim-grid{gap:14px}
+ .lab-chapter .barstack{grid-template-columns:1fr}
+ .lab-chapter .indicator .row{font-size:.8rem}
+}
+@media(max-width:720px){
+ .chapter-inner{padding:26px 0 34px}
+ .chapter{align-items:flex-start;min-height:calc(100dvh - 130px)}
+ .reader-mast .reader-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;min-height:58px}
+ .reader-mast .mark{font-size:.97rem;line-height:1.15;white-space:normal;margin:0}
+ .reader-mast .mark em{flex-shrink:0}
+ .chapter-picker select{font-size:.79rem;padding:8px 5px}
+ .page-controls{min-height:65px;grid-template-columns:95px minmax(0,1fr) 95px;gap:8px}
+ .turn-button{font-size:.83rem;gap:5px;padding:10px 7px}
+ .turn-button span[aria-hidden]{font-size:1.1rem}
+ .page-position strong{font-size:.76rem}
+ .page-position span{font-size:.68rem}
+ .chapter h2{font-size:clamp(2.15rem,8vw,3.4rem)}
+ .chapter .sectionIntro,.edition-heading{margin-bottom:23px}
+ .chapter .sectionIntro p,.edition-heading p{font-size:1rem}
+ .cover-chapter .hero{grid-template-columns:1fr;padding:6px 0 22px;gap:20px}
+ .cover-chapter .hero h1{font-size:clamp(3.1rem,12vw,4.8rem)}
+ .cover-chapter .hero-foot .wrap{grid-template-columns:1fr;gap:7px}
+ .cover-chapter .receipt-area{max-width:470px;margin:0 10px 28px}
+ .cover-chapter .heroActions{margin:20px 0 14px}
+ .story-chapter .story,.definition-layout,.financial-spread,.ownership-spread,.recap-spread,.diagnosis-spread,.response-spread{grid-template-columns:1fr;gap:25px}
+ .story-chapter .story-visual{padding:22px;max-width:none}
+ .definition-copy{font-size:1.06rem}
+ .ownership-sketch{padding:20px 16px}
+ .financial-spread .deal-controls{border:0;padding:0}
+ .financial-spread .money-document{padding:20px}
+ .financial-spread .split{grid-template-columns:1fr}
+ .recap-visual{min-height:0;padding:20px 25px}
+ .risk-diagram{padding:18px}
+ .leverage-row{grid-template-columns:100px minmax(0,1fr) 60px;gap:8px;padding:11px 0}
+ .outcome-name b{font-size:.95rem}
+ .outcome-name span{font-size:.75rem}
+ .stacked-example{min-height:51px}
+ .stacked-example>div{font-size:.71rem;padding:5px 3px;flex-basis:0;min-width:0;overflow-wrap:anywhere}
+ .return-num{font-size:1.8rem}
+ .return-num small{font-size:.6rem}
+ .leverage-note{font-size:1rem}
+ .path-spread,.evidence-spread,.case-contrast{grid-template-columns:1fr;gap:23px}
+ .path-story{padding:22px 0}
+ .path-story+ .path-story{border-left:0;border-top:1px solid var(--line);padding:22px 0}
+ .path-story .eyebrow{margin-bottom:15px}
+ .path-story h3{font-size:2.35rem}
+ .path-question{text-align:left}
+ .timeline{display:block;margin:28px 0 25px;border-top:0;border-left:2px solid var(--forest);padding-left:22px}
+ .time-entry{padding:0 0 24px}
+ .time-entry:last-child{padding-bottom:0}
+ .timeline-dot{left:-30px;top:4px;width:14px;height:14px}
+ .time-entry h3{font-size:1.55rem}
+ .evidence-story .big{font-size:4.8rem}
+ .employment-spread .evidence-story:first-child .big{font-size:clamp(3.2rem,10vw,4.8rem)}
+ .case-contrast{margin-top:22px}
+ .case-report h3{font-size:2rem;margin:15px 0}
+ .case-report p{font-size:1rem}
+ .diagnosis-visual{min-height:0;padding:23px}
+ .diagnosis-visual strong{font-size:3rem}
+ .response-question h3{font-size:1.7rem;margin:15px 0}
+ .lab-chapter .sim-grid{grid-template-columns:1fr}
+ .lab-chapter .yearStatus{min-width:100%}
+ .lab-chapter .sim-top{grid-template-columns:1fr 1fr}
+ .lab-chapter .stat{padding:10px}
+ .lab-chapter .stat:nth-child(3){border-left:0}
+ .lab-chapter .stat:nth-child(n+3){border-top:1px solid var(--line)}
+ .lab-chapter .stat b{font-size:1.4rem}
+ .lab-chapter .sim-actions button{min-height:45px}
+ .lab-chapter .barstack{grid-template-columns:1fr}
+ .lab-chapter .controls-grid{grid-template-columns:1fr 1fr;gap:0 10px}
+ .lab-chapter .control label{font-size:.77rem}
+ .lab-chapter .simMessage{font-size:.84rem}
+ .game-links{gap:10px;align-items:flex-start}
+ .closing-chapter .chapter-inner{padding:38px 0}
+}
+@media(max-width:375px){
+ .page-controls{grid-template-columns:80px minmax(0,1fr) 80px}
+ .turn-button{font-size:.77rem;padding:8px 4px}
+ .pool span{font-size:.76rem}
+ .lab-chapter .controls-grid{grid-template-columns:1fr}
+ .leverage-row{grid-template-columns:86px minmax(0,1fr) 49px}
+}
+@media print{
+ body{display:block}
+ .reader-mast,.reader-footer{display:none!important}
+ .chapter,.chapter[hidden]{display:block!important;min-height:0;break-after:page;padding:0}
+ .chapter-inner{padding:20px 0}
+ .hero,.cover-chapter .hero{padding:15px 0}
+ .closing-chapter{color:black;background:white}
+ .closing-copy h2,.closing-copy p,.closing-copy .takeaway{color:black}
+ .lab-chapter,.ledger-chapter{background:white}
+ .chapter h2{font-size:2.6rem}
+}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast reader-mast"><div class="reader-top wrap"><a class="mark" href="#intro"><em aria-hidden="true">$</em> The Price of Profit</a><div class="chapter-picker" id="chapterPicker" hidden><label for="chapterSelect" class="sr-only">Jump to a chapter</label><select id="chapterSelect" aria-label="Jump to a chapter"></select></div><nav class="reader-shortcuts" aria-label="Quick links"><a href="#lab">Simulation</a><a href="#sources">Sources</a></nav></div><div class="reader-progress" id="readerProgress" role="progressbar" aria-label="Reading progress" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" hidden><div id="readerProgressFill"></div></div></header><main id="main" class="reader-main">
+<section id="intro" class="chapter cover-chapter" data-label="Introduction" aria-label="Introduction"><div class="wrap chapter-inner"><div class="hero">
+<div><div class="eyebrow">An interactive economic explainer</div><h1>Why everything is getting <i>worse.</i></h1><p class="lead">Your favorite business gets more expensive. The service gets worse. Its new owners are making money. How can all three happen at once?</p><div class="heroActions"><a class="button" href="#story">Follow the money</a><a class="button secondary" href="#lab">Run the business</a></div><p class="hero-note">A fictional business, real economic research, and a simulation you control.</p></div>
+<div class="receipt-area" role="img" aria-label="Illustrative receipts: a café meal increases from $10 to $11.50, while local ingredients and table service are replaced with cheaper ingredients and self-service.">
+<div class="receipt"><div class="logo">MAPLE STREET CAFÉ</div><div class="time">Before the sale</div><div class="rline"><span>Lunch</span><b>$10.00</b></div><div class="rline"><span>Local ingredients</span><b class="green">Included</b></div><div class="rline"><span>Table service</span><b class="green">Included</b></div><div class="total"><span>Total</span><span>$10.00</span></div><div class="rating"><b>Regular customer</b>“See you next week.”</div></div>
+<div class="receipt"><div class="logo">MAPLE STREET CAFÉ</div><div class="time">After a hypothetical sale</div><div class="rline"><span>Lunch</span><b>$11.50</b></div><div class="rline"><span>Local ingredients</span><b class="red">Removed</b></div><div class="rline"><span>Table service</span><b class="red">Self-serve</b></div><div class="total"><span>Total</span><span>$11.50</span></div><div class="rating"><b>Regular customer</b>“Maybe somewhere else.”</div></div>
+</div>
+</div>
+<div class="hero-foot"><div class="wrap"><strong>The key question: who earns the reward, and who carries the risk?</strong><span>Not every acquisition makes a business worse. Not every price increase is caused by private equity.</span></div></div>
+
+</div></section><section id="story" class="chapter story-chapter" data-label="Meet Maple Street Café" aria-label="Meet Maple Street Café"><div class="wrap chapter-inner"><div class="sectionIntro"><h2>Meet a perfectly good business.</h2><p>Maple Street Café is a fictional local chain. It has loyal customers, experienced employees, a good reputation, and a modest but healthy profit.</p></div>
+<div class="story">
+<div class="story-visual"><div class="figureLabel" style="color:#c3d4c3">Maple Street Café · before acquisition</div><h3>A business worth buying.</h3><div class="store" aria-hidden="true"><div class="store-sign">MAPLE STREET CAFÉ</div><div class="awning"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="store-inner"><div class="window">FRESH LUNCHES<br>MADE HERE</div><div class="door">●</div></div></div><div class="store-metrics"><div><b>$10.00</b><span>Average purchase</span></div><div><b>1 million</b><span>Purchases per year</span></div><div><b>$2.00m</b><span>Annual operating earnings</span></div><div><b>$12.00m</b><span>Agreed business price</span></div></div></div>
+<div><h3>Follow the original money</h3><p>Customers spend $10 million a year. Ingredients, workers, and overhead cost $8 million. That leaves $2 million in operating earnings before interest, taxes, depreciation, and amortization (EBITDA). Maintenance and taxes still need to be paid.</p><div class="panel" style="padding:19px"><table class="preview-table" aria-label="Original annual business earnings"><tr><td>Revenue</td><td>$10.00m</td></tr><tr><td>Ingredients</td><td>−$3.00m</td></tr><tr><td>Staffing</td><td>−$3.30m</td></tr><tr><td>Other operating costs</td><td>−$1.70m</td></tr><tr class="major"><td>EBITDA</td><td>$2.00m</td></tr><tr><td>Maintenance / capital spending</td><td>−$0.50m</td></tr><tr class="total"><td>Cash before tax and debt service</td><td>$1.50m</td></tr></table></div><p style="margin-top:16px">An investment fund sees an opportunity: buy the chain, change how it is run, and sell it later for more. That can create value through genuine improvements, but it can also create incentives to cut things customers and employees value.</p></div>
+</div></div></section><section id="private-equity" class="chapter definition-chapter" data-label="What private equity is" aria-label="What private equity is"><div class="wrap chapter-inner"><div class="edition-heading"><h2>What would a private equity fund actually buy?</h2></div><div class="definition-layout"><div class="ownership-sketch" aria-label="Investors pool their money into a private equity fund; the fund may invest in or buy a company."><div class="pool"><span>Pension plans</span><span>Endowments</span><span>Other investors</span></div><div class="connector"><span>pool capital</span></div><div class="fund-node">Private equity fund</div><div class="connector"><span>makes investments</span></div><div class="branch"><div><b>Growth investment</b><small>May not involve a buyout</small></div><div><b>Buyout</b><small>Acquires control of the company</small></div></div></div><div class="definition-text"><div class="definition-copy"><strong>Private equity is not the same as a leveraged buyout.</strong> A private equity fund pools investors' money to own or invest in companies outside public stock markets. Some deals fund growth with little or no new debt; others acquire control using substantial borrowed money. This explainer focuses on the second kind.<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a></div>
+<p class="pull">This story is about the leveraged buyout—not all private equity investment.</p></div></div></div></section><section id="buyout" class="chapter buyout-chapter" data-label="Structure the buyout" aria-label="Structure the buyout"><div class="wrap chapter-inner"><div class="sectionIntro"><h2>Who actually pays for the takeover?</h2><p>A leveraged buyout (LBO) combines investor equity with loans. Change the financing below. The seller gets the same purchase price; the acquired company will have different obligations after closing.</p></div>
+<div class="split financial-spread">
+<div class="deal-controls"><div class="subhead"><h3>Structure the acquisition</h3><span class="tag">Fictional deal</span></div>
+<div class="control"><label for="leverage">Debt as a share of purchase price <output id="leverageOut" for="leverage">70%</output></label><input type="range" id="leverage" min="0" max="90" step="5" value="70"><small>Higher leverage reduces the equity contribution, but increases what the business owes.</small></div>
+<div class="control"><label for="rate">Annual loan interest rate <output id="rateOut" for="rate">8%</output></label><input type="range" id="rate" min="3" max="16" step="1" value="8"><small>Fixed in this model. Real loans can have variable interest rates and refinancing risk.</small></div>
+<div class="control"><label for="market">Market conditions</label><select id="market"><option value="steady">Stable demand</option><option value="shock">Recession in year 3 (−20% demand)</option><option value="weak">Weak demand every year (−10%)</option></select><small>Applied equally to the acquired and independent businesses in the simulation.</small></div>
+<div class="control"><label for="multiple">Illustrative exit earnings multiple <output id="multipleOut" for="multiple">6×</output></label><input id="multiple" type="range" min="3" max="9" step="0.5" value="6"><small>How much a buyer pays per dollar of annual EBITDA; the actual market price is uncertain.</small></div>
+<div class="metrics"><div><span>First-year interest</span><b id="interestFirst">$0.67m</b></div><div><span>Scheduled principal</span><b id="principalFirst">$0.84m</b></div><div><span>Cash after debt service*</span><b id="postDebt">−$0.01m</b></div></div><p class="small">*If nothing changes at the company, before tax; principal is a financing repayment, not an operating expense.</p><button id="applyDeal">Start simulation with these terms</button><p id="dealNote" class="small" role="status" style="margin:9px 0 0">The default terms are already active below. Applying new terms starts a new five-year run.</p></div>
+<div class="money-document"><div class="subhead"><h3>Where the $13 million goes</h3></div><div class="money-flow" aria-label="Acquisition funding sources and uses"><div class="source-stack"><div class="money-box equity"><span>Fund investors</span><b id="equityBox">$4.60m</b><span>Equity contribution</span></div><div class="money-box loan"><span>Lenders</span><b id="debtBox">$8.40m</b><span>Acquisition loan</span></div></div><div class="arrow" aria-hidden="true">→</div><div class="source-stack"><div class="money-box dest"><span>Original owner</span><b>$12.00m</b><span>Purchase price</span></div><div class="money-box dest"><span>Maple Street Café</span><b>$1.00m</b><span>Opening cash reserve</span></div></div></div><div class="fundingbar" aria-hidden="true"><div class="equity" id="equityBar"></div><div class="debt" id="debtBar"></div></div><div class="fundinglegend"><span><i class="swatch" style="background:var(--green)"></i>Equity <b id="equityPercent">35%</b></span><span><i class="swatch" style="background:var(--rust)"></i>Debt <b id="debtPercent">65%</b></span></div><p class="small" style="margin-top:15px">The seller receives the money. The acquired business receives the opening reserve—not the entire purchase price. The fund owns the business through its acquisition structure, and the business group owes the modeled debt.</p></div>
+</div>
+</div></section><section id="who-pays" class="chapter ownership-chapter" data-label="Who carries the risk?" aria-label="Who carries the risk?"><div class="wrap chapter-inner"><div class="edition-heading"><h2>Who carries the risk after the sale?</h2></div><div class="ownership-spread"><div class="risk-diagram"><div class="risk-top"><div><b>Investment fund</b><small>Supplies equity</small></div><div><b>Lenders</b><small>Supply debt</small></div></div><div class="risk-branches"><span></span><span></span></div><div class="risk-middle"><b>Acquisition structure</b><small>Becomes the owner and / or borrower under the deal</small></div><div class="risk-stem"></div><div class="risk-company"><b>Maple Street Café</b><small>Business cash flows support repayment</small></div><div class="risk-stem"></div><div class="risk-bottom">Customers → revenue → operating expenses + debt service</div></div><div class="debt-explainer"><div class="body-copy"><strong>How the debt attaches:</strong> the fund may form an acquisition entity and lenders finance that entity or its acquisition of the target. Through a merger, subsidiary borrowing, guarantees or other agreed structures, the target group's cash flows and sometimes assets can support repayment. It is not a personal lender being tricked into transferring a loan. Loan documents, lender consent and legal requirements matter.<a class="cite" href="#s2">[2]</a><a class="cite" href="#s3">[3]</a></div><p><strong>The investor. </strong>Fund investors can include pension plans, insurers, endowments and wealthy individuals. They hope to receive more than they invested, but can lose equity. The firm managing the fund is a separate participant.<a class="cite" href="#s1">[1]</a></p><p><strong>The lender. </strong>Banks, private credit funds and bond investors can provide financing. They seek interest for taking credit risk, assess cash flow and collateral, and may lose money if repayment fails.<a class="cite" href="#s3">[3]</a></p><p><strong>The business. </strong>Must cover its expenses and reinvestment, then meet debt obligations. Heavy debt makes it more vulnerable when sales fall or costs increase.</p></div></div></div></section><section id="leverage-effect" class="chapter leverage-chapter" data-label="How leverage changes returns" aria-label="How leverage changes returns"><div class="wrap chapter-inner"><div class="edition-heading"><h2>Leverage magnifies the result.</h2><p>Same business. Same sale price. Different returns to the owners.</p></div><figure class="leverage-figure"><div class="leverage-row leverage-original"><div class="outcome-name"><b>Purchase</b><span>Business value: $12m</span></div><div class="stacked-example"><div class="borrowed" style="flex:8">Debt $8m</div><div class="own" style="flex:4">Equity $4m</div></div><div></div></div><div class="leverage-row"><div class="outcome-name"><b>Value rises</b><span>Sale: $16m</span></div><div class="stacked-example"><div class="borrowed" style="flex:8">Debt $8m</div><div class="own" style="flex:8">Equity $8m</div></div><div class="return-num">2×<small>Equity multiple</small></div></div><div class="leverage-row"><div class="outcome-name"><b>Value falls</b><span>Sale: $8m</span></div><div class="stacked-example"><div class="borrowed" style="flex:8">Debt $8m</div><div class="missing-equity" style="flex:4">No equity left</div></div><div class="return-num loss">0×<small>Equity multiple</small></div></div><figcaption>Illustrative transaction with $8m debt outstanding at sale; bars scale to the value of each claim.</figcaption></figure><div class="body-copy leverage-note"><strong>Why use leverage at all?</strong> Imagine paying $12m for a business with $4m equity and $8m debt. If the operating business later sells for $16m and the debt is unchanged, $8m remains for equity investors: twice their $4m investment. Without debt, $16m on $12m invested is 1.33×. If the sale value instead falls to $8m, leveraged equity is wiped out, while unleveraged equity would still have $8m. This deliberately ignores interest, cash, repayment, taxes and fees: leverage amplifies gains <em>and</em> losses.</div>
+</div></section><section id="mechanisms" class="chapter paths-chapter" data-label="Two ways to increase profits" aria-label="Two ways to increase profits"><div class="wrap chapter-inner"><div class="sectionIntro"><h2>The same profit, different consequences.</h2><p>Investment returns can come from productive improvements, financing choices, or shifting costs onto people outside the investment fund. The difference matters.</p></div>
+<div class="path-spread"><article class="path-story"><div class="eyebrow" style="color:var(--green)">Value creation</div><h3>A genuinely better business</h3><p>Centralize ordering, reduce spoilage, introduce better scheduling, renovate equipment or expand into underserved locations. Costs may fall while quality or capacity improves. Employees and customers may benefit as well as investors.</p><strong>Possible outcome:</strong> more earnings without weaker customer experience.</article><article class="path-story"><div class="eyebrow">Value extraction</div><h3>A better-looking financial statement</h3><p>Reduce service, postpone repairs, increase prices where customers have few alternatives, or borrow to distribute investor dividends. Earnings may improve immediately while reputation, resilience or working conditions deteriorate.</p><strong>Possible outcome:</strong> cash for owners today, greater risk for the business tomorrow.</article></div>
+<div class="path-question">Which approach would you choose if you were going to sell the company in five years?</div></div></section><section id="recapitalization" class="chapter recap-chapter" data-label="Getting paid before the sale" aria-label="Getting paid before the sale"><div class="wrap chapter-inner"><div class="edition-heading"><h2>What if owners get paid before they sell?</h2></div><div class="recap-spread"><div class="recap-visual"><div class="recap-person"><span>Lender</span><strong>New loan</strong></div><div class="recap-arrow"><span>money</span></div><div class="recap-business"><b>Company</b><small>New debt remains here</small></div><div class="recap-arrow"><span>distribution</span></div><div class="recap-person owner"><span>Investment fund</span><strong>Cash payout</strong></div></div><div class="recap-copy"><div class="body-copy"><strong>Why borrowed dividends are important:</strong> owners may receive a distribution before selling, using proceeds from a new company loan. That loan still needs to be repaid. Research using dividend recapitalizations finds that increased leverage can materially raise financial distress risk, even when it can improve individual deal returns.<a class="cite" href="#s4">[4]</a> It is not automatic in every buyout, and lending and distribution restrictions can apply.</div>
+<p><strong>Limited liability. </strong>Equity owners ordinarily are not individually responsible for all company debts solely because they own shares. But their invested capital is at risk; guarantees, contracts, wrongful conduct and other exceptions can matter.</p><p><strong>Real estate and fees. </strong>Some companies sell property and lease it back, generating cash now but adding rent. Fund managers may also earn fees or performance-based compensation. Neither is necessarily harmful; terms and use of cash determine their effect.<a class="cite" href="#s1">[1]</a></p><p><strong>Time horizon. </strong>Funds often plan an eventual exit. When near-term earnings are rewarded more than longer-term health, improving today's numbers can be attractive even if problems emerge after the sale.</p></div></div></div></section><section id="lab" class="chapter lab-chapter" data-label="Run the business" aria-label="Run the business"><div class="wrap chapter-inner"><div class="sim-head"><div><h2>You're the new owner.</h2><p>Manage Maple Street Café for up to five years. Maximize returns, improve operations, preserve its reputation—or try all three. No predetermined ending.</p></div><div class="yearStatus" aria-live="polite"><small id="yearLabel">Current decision</small><b id="yearText">Year 1 of 5</b><small id="termsText">70% financing · 8% interest</small></div></div>
+<noscript><p class="key">Enable JavaScript to run the interactive simulation. The article and research remain available below.</p></noscript>
+<div class="sim-top"><div class="stat"><span>Company cash</span><b id="cashStat">$1.00m</b><small>Opening reserve / retained cash</small></div><div class="stat"><span>Remaining debt</span><b id="debtStat">$8.40m</b><small>Company liability</small></div><div class="stat"><span>Customer loyalty</span><b id="repStat">100</b><small>Index: original = 100</small></div><div class="stat"><span>Fund payouts so far</span><b id="payoutStat">$0.00m</b><small>Borrowed dividends, not sales</small></div></div>
+<div class="sim-grid">
+<div class="panel"><div class="subhead"><h3>Set next year's policy</h3><span class="tag" id="policyTag">Your decision</span></div>
+<div class="presets" aria-label="Strategy presets"><button class="secondary" data-preset="protect" type="button">Protect quality</button><button class="secondary" data-preset="efficient" type="button">Improve efficiency</button><button class="secondary" data-preset="extract" type="button">Extract cash</button></div>
+<div class="controls-grid">
+<div class="control"><label for="price">Price change <output id="priceOut">0%</output></label><input id="price" type="range" min="-10" max="30" step="5" value="0"><small>Relative to original $10 purchase.</small></div>
+<div class="control"><label for="ingredients">Ingredient quality budget <output id="ingredientsOut">100%</output></label><input id="ingredients" type="range" min="55" max="120" step="5" value="100"><small>Per purchase; original = 100%.</small></div>
+<div class="control"><label for="staff">Staffing budget <output id="staffOut">100%</output></label><input id="staff" type="range" min="55" max="120" step="5" value="100"><small>Relative to original annual payroll.</small></div>
+<div class="control"><label for="maintenance">Maintenance investment <output id="maintenanceOut">100%</output></label><input id="maintenance" type="range" min="30" max="150" step="10" value="100"><small>Relative to original annual $0.5m.</small></div>
+<div class="control"><label for="efficiency">Overhead savings <output id="efficiencyOut">0%</output></label><input id="efficiency" type="range" min="0" max="20" step="5" value="0"><small>Genuine process improvements, assumed not to harm service.</small></div>
+<div class="control"><label for="recap">New borrowed dividend <output id="recapOut">$0.00m</output></label><input id="recap" type="range" min="0" max="3" step=".5" value="0"><small>Optional loan paid directly to owners; subject to modeled lender approval.</small></div></div>
+<div class="sim-actions"><button id="runYear">Run year 1</button><button id="sell" class="secondary" disabled>Sell business</button><button id="restart" class="secondary">Restart</button></div>
+<div class="simMessage" id="simMessage" role="status" aria-live="polite">Try a policy and review the forecast before committing. Price and input spending are reset relative to the original baseline, not compounded annually.</div></div>
+
+<div class="panel"><div class="subhead"><h3 id="previewTitle">Year 1 preview</h3><span id="riskTag" class="tag">Projected</span></div><table class="preview-table" aria-label="Projected annual cash flow"><tbody>
+<tr><td>Revenue <small id="volumeNote"></small></td><td id="rev">$10.00m</td></tr>
+<tr><td>Ingredients, staff &amp; overhead</td><td id="costs">−$8.00m</td></tr>
+<tr class="major"><td>Operating earnings (EBITDA)</td><td id="ebitda">$2.00m</td></tr>
+<tr><td>Maintenance investment</td><td id="maintCost">−$0.50m</td></tr>
+<tr><td>Interest due</td><td id="interestDue">−$0.67m</td></tr>
+<tr><td>Principal due</td><td id="principalDue">−$0.84m</td></tr>
+<tr class="total"><td>Annual cash flow before dividend</td><td id="flow">−$0.01m</td></tr>
+<tr><td>Borrowed dividend approved</td><td id="recapApproved">$0.00m</td></tr>
+<tr><td>Projected year-end cash</td><td id="endCash">$0.99m</td></tr>
+<tr><td>Projected year-end debt</td><td id="endDebt">$7.56m</td></tr>
+</tbody></table>
+<div class="barstack" aria-label="Projected experience indexes, original equals 100">
+<div class="indicator"><div class="row"><span>Ingredient quality</span><span id="qualityIndex">100</span></div><div class="track"><i id="qualityBar"></i></div></div>
+<div class="indicator"><div class="row"><span>Service experience</span><span id="serviceIndex">100</span></div><div class="track"><i id="serviceBar"></i></div></div>
+<div class="indicator"><div class="row"><span>Customer loyalty next year</span><span id="loyaltyIndex">100</span></div><div class="track"><i id="loyaltyBar"></i></div></div></div>
+<p class="small" id="previewNote">The model's experience scores are hypothetical, not measured causal estimates.</p>
+</div>
+</div>
+<div class="game-links"><a href="#ledger">Open the financial history and comparison</a><a href="#buyout">Change acquisition terms</a></div></div></section><section id="ledger" class="chapter ledger-chapter" data-label="Simulation results and ledger" aria-label="Simulation results and ledger"><div class="wrap chapter-inner"><div class="edition-heading"><h2>What happened to the business?</h2><p>Explore the company’s history and compare it with a debt-free, independently owned business.</p></div><div id="results" class="results" hidden aria-live="polite"></div>
+<div class="panel chartpanel"><div class="subhead"><h3>Follow both the company and its customers</h3><span class="tag">Original = 100</span></div><p class="small">The independent comparison uses the original policy, no acquisition debt, the same $1m opening reserve and the same market conditions. It is a model counterfactual, not a claim about how real firms would perform.</p>
+<div class="chartgrid"><div class="chart"><h3>Company cash and debt</h3><div class="bars" id="moneyChart" role="img" aria-label="Company cash and remaining debt by year"></div><div class="chartLegend"><span><i class="swatch" style="background:var(--green)"></i>Cash</span><span><i class="swatch" style="background:var(--rust)"></i>Debt</span></div><p class="small" id="moneyScale">Bars scaled to the largest cash or debt balance.</p></div><div class="chart"><h3>Customer loyalty: acquired vs independent</h3><div class="bars" id="repChart" role="img" aria-label="Customer loyalty for the acquired and independent businesses by year"></div><div class="chartLegend"><span><i class="swatch" style="background:var(--green)"></i>Acquired</span><span><i class="swatch" style="background:#a3ad9c"></i>Independent</span></div><p class="small">Index scale: 0 to 120.</p></div></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Simulation history, horizontally scrollable"><table class="history"><thead><tr><th scope="col">Year</th><th scope="col">Revenue</th><th scope="col">EBITDA</th><th scope="col">Margin</th><th scope="col">Company cash</th><th scope="col">Debt</th><th scope="col">Payouts</th><th scope="col">Loyalty</th><th scope="col">Independent cash</th></tr></thead><tbody id="history"></tbody></table></div><p class="small" style="margin-top:13px">All financial values are in millions of dollars except the average purchase price. The history records actual modeled outcomes; the forecast above shows the proposed next year.</p>
+</div>
+<div class="game-links"><a class="button" href="#lab">Return to the management simulation</a><a href="#model">How these calculations work</a></div></div></section><section id="history-of-incentives" class="chapter history-chapter" data-label="How the incentives changed" aria-label="How the incentives changed"><div class="wrap chapter-inner"><div class="sectionIntro"><h2>How did these incentives become so prominent?</h2><p>Ownership structures and business priorities have changed over time. These approaches have always overlapped; the past was not a golden age in which businesses never harmed customers or workers.</p></div>
+<div class="timeline"><div class="time-entry"><div class="timeline-dot" aria-hidden="true"></div><h3>Family ownership and managerial capitalism</h3><p>Founders, families and professional executives often planned around operating the firm for years. Reinvestment, relationships, growth and returns could all shape their decisions.</p></div>
+<div class="time-entry"><div class="timeline-dot" aria-hidden="true"></div><h3>Shareholder-value movement</h3><p>In the late twentieth century, corporate governance increasingly emphasized returns to shareholders. Economic historians describe a shift toward distributing earnings and reducing costs rather than exclusively retaining and reinvesting profits.<a class="cite" href="#s17">[17]</a></p></div>
+<div class="time-entry"><div class="timeline-dot" aria-hidden="true"></div><h3>Leveraged buyouts and financial markets</h3><p>Buyout funds use ownership control, changes in operations and debt financing to try to increase equity value. Cheap financing can encourage more borrowing and higher acquisition prices.<a class="cite" href="#s2">[2]</a><a class="cite" href="#s15">[15]</a></p></div></div><div class="body-copy history-note"><strong>One distinction worth remembering:</strong> a fund may have a long life while pursuing exits from individual companies within it. The manager's fees and incentives, investors' net returns, the operating company's health, and creditor risk are four different outcomes. Improving one does not guarantee improvement in the others.<a class="cite" href="#s1">[1]</a><a class="cite" href="#s4">[4]</a></div>
+</div></section><section id="evidence" class="chapter health-chapter" data-label="Healthcare evidence" aria-label="Healthcare evidence"><div class="wrap chapter-inner"><div class="edition-heading"><h2>What does the research actually find?</h2><p>Healthcare is one area where researchers have examined the effects of private equity ownership on measurable outcomes.</p></div><div class="evidence-spread"><article class="evidence-story"><span class="big">+25.4%</span><h3>Hospital-acquired conditions</h3><p>A 2023 study of Medicare patients at 51 PE-acquired hospitals compared with 259 matched control hospitals found an increase in hospital-acquired conditions after acquisition. Falls and bloodstream infections contributed; no differential change in 30-day post-discharge mortality was found.</p><a href="#s5">Kannan, Bruch &amp; Song · JAMA (2023)</a><div class="tiny">Relative change associated with acquisition; observational study.</div></article>
+<article class="evidence-story"><span class="big">+11%</span><h3>Estimated nursing-home mortality effect</h3><p>A study using Medicare records and an econometric approach estimated higher mortality associated with private equity ownership for the patients identified by its research design. Reduced staffing and compliance helped explain the result.</p><a href="#s6">Gupta et al. · Review of Financial Studies (2024)</a><div class="tiny">Estimated local effect for a subset of patients; not a universal rate.</div></article>
+</div><div class="body-copy research-note"><strong>Across healthcare:</strong> A 2023 systematic review found that the most consistent association was higher costs for patients or payers, with mixed to harmful quality effects. The authors also emphasized limitations in the evidence, including risk of bias and the predominance of U.S. studies.<a class="cite" href="#s8">[8]</a></div>
+</div></section><section id="employment-debt" class="chapter employment-chapter" data-label="Employment and financial distress" aria-label="Employment and financial distress"><div class="wrap chapter-inner"><div class="edition-heading"><h2>Different buyouts. Different outcomes.</h2><p>Research on employment and financial distress shows why the type of deal matters.</p></div><div class="evidence-spread employment-spread"><article class="evidence-story"><span class="big">−12% / +15%</span><h3>Employment after different buyouts</h3><p>A large U.S. study of 1980–2013 deals found employment fell after public-to-private buyouts but grew after private-to-private buyouts, relative to comparison firms over two years. Productivity gains were also substantial on average.</p><a href="#s7">Davis et al. · NBER (2024 revision)</a><div class="tiny">Average relative effects, different deal categories; not forecasts.</div></article>
+<article class="evidence-story"><span class="big">2.4×</span><h3>Financial distress in leveraged payouts</h3><p>A 2025 working paper estimates that increased debt from dividend recapitalizations raises financial distress substantially, while also finding different effects on deal-level returns, employees and fund-level returns.</p><a href="#s4">Bhardwaj, Gupta &amp; Howell · NBER (2025)</a><div class="tiny">Increase reported relative to the targeted firms' mean; working-paper evidence.</div></article>
+</div><p class="pull">The same ownership category can produce different results. Debt, deal structure, industry, timing and the operating strategy matter.</p></div></section><section id="case-studies" class="chapter cases-chapter" data-label="Two real-world buyouts" aria-label="Two real-world buyouts"><div class="wrap chapter-inner"><div class="edition-heading"><h2>Two familiar companies. Two different outcomes.</h2></div><div class="case-contrast" style="margin-top:24px">
+<article class="case-report"><h3>When a buyout works: Hilton</h3><p>Blackstone took Hilton private in 2007. After the financial crisis, the business underwent a large debt refinancing and returned to the public market in 2013. The case shows that growth, financing changes, and a successful exit can coexist; it does not isolate the causal impact of private equity.<a class="cite" href="#s9">[9]</a></p></article>
+<article class="case-report"><h3>When debt becomes a burden: Toys “R” Us</h3><p>The retailer's 2005 leveraged acquisition left it with large debt obligations. In 2017 it sought Chapter 11 protection, after struggling to achieve lasting financial relief. Its outcome illustrates how debt can limit a company's ability to respond to broader business pressures.<a class="cite" href="#s10">[10]</a></p></article></div>
+<p class="small" style="margin-top:15px">Case studies illustrate mechanisms; they do not establish typical results. Debt and bankruptcy evidence varies by sample, country, and methodology.<a class="cite" href="#s11">[11]</a><a class="cite" href="#s12">[12]</a></p>
+</div></section><section id="other" class="chapter diagnosis-chapter" data-label="Other reasons things get worse" aria-label="Other reasons things get worse"><div class="wrap chapter-inner"><div class="sectionIntro"><h2>It isn't just private equity.</h2><p>A worse product or higher price does not reveal its cause on its own. Similar outcomes can result from a variety of business incentives and economic conditions.</p></div>
+<div class="diagnosis-spread"><div class="diagnosis-visual"><span>What you see</span><strong>Higher prices.<br>Worse service.</strong><span class="diagnosis-rule"></span><p>Which underlying conditions explain what changed?</p></div><div class="diagnosis-text"><p><strong>Inflation and input costs. </strong>Labor, rent, financing, ingredients and energy may become more expensive. A business may raise prices simply to remain viable, regardless of its ownership.<a class="cite" href="#s13">[13]</a></p><p><strong>Market concentration. </strong>Fewer competing businesses can mean fewer alternatives. Serial acquisitions and roll-ups can contribute to this; consolidation also happens without PE. Authorities have taken action against alleged anticompetitive consolidation.<a class="cite" href="#s14">[14]</a></p><p><strong>Short-term financial incentives. </strong>Public companies, family businesses and PE-owned companies can all face pressure to raise margins. Owner expectations, executive incentives and reporting targets influence decisions; profit and customer satisfaction are not inherently incompatible.</p><p><strong>Technology and business strategy. </strong>Automation, self-service, reduced portions or standardized supplies can reduce costs. Whether these are improvements depends on the customer experience, accessibility, and what the business saves or reinvests.</p><p><strong>Financing conditions. </strong>Cheap borrowing can support a larger purchase. Higher loan rates or refinancing difficulties can make it harder to meet obligations or sell at an attractive return; research documents the connection between credit conditions and buyout financing.<a class="cite" href="#s15">[15]</a></p><p><strong>Management decisions. </strong>Some expensive changes simply fail. Bad strategy, competition, labor shortages, changes in tastes, and operational mismanagement can harm even a debt-free business.</p></div></div></div></section><section id="response" class="chapter response-chapter" data-label="Changing the incentives" aria-label="Changing the incentives"><div class="wrap chapter-inner"><div class="sectionIntro"><h2>What can change the incentives?</h2><p>There is no single remedy. Different concerns call for different tools, and each involves trade-offs.</p></div>
+<div class="response-spread"><div class="response-question"><h3>Who can change what?</h3><div class="intervention"><strong>Transparency</strong><span>Information</span></div><div class="intervention"><strong>Competition</strong><span>Market structure</span></div><div class="intervention"><strong>Risk and reward</strong><span>Financial incentives</span></div></div><div class="response-text"><p><strong>Transparency. </strong>Know who owns a business, its debt and related-party arrangements. Stronger reporting can help employees, customers, lenders and regulators assess risks, although disclosure does not itself fix them.</p><p><strong>Competition and oversight. </strong>Enforce competition rules, scrutinize serial acquisitions, and monitor quality in sectors such as healthcare. Federal agencies sought input on health-care consolidation in 2024.<a class="cite" href="#s16">[16]</a></p><p><strong>Align risk and reward. </strong>Consider limits or safeguards on borrowed payouts, credible capital and quality requirements, lender covenants, employee protections, or performance goals that reflect long-term outcomes. These are policy options, not claims that they are all current law or proven fixes.</p><div class="body-copy response-note"><strong>As a customer:</strong> compare prices and quality, seek alternatives where possible, ask who owns a business, and distinguish evidence of financial extraction from ordinary cost increases. Individuals cannot resolve every structural market problem by shopping differently.</div></div></div></div></section><section id="conclusion" class="chapter closing-chapter" data-label="The conclusion" aria-label="The conclusion"><div class="wrap chapter-inner"><div class="closing-copy"><h2>The problem is not profit itself.</h2><p>Businesses need earnings to pay employees, reinvest, survive difficult years, and reward the people who risk capital. But a deal can deliver financial gains to one group while moving greater financial or operational risk to others.</p><p>The important distinction is between building lasting value and extracting value that already exists. Debt, competition, ownership structures, and incentives help determine which happens.</p><p class="takeaway">When the numbers improve, ask what improved in the actual business—and who is left with the consequences if things go wrong.</p><a class="button secondary" href="#lab" style="margin-top:4px">Try a different strategy</a></div></div></section><section id="terms" class="chapter reference-chapter" data-label="Key terms" aria-label="Key terms"><div class="wrap chapter-inner"><div class="edition-heading"><h2>Key terms</h2></div><dl class="glossary"><div><dt>Private equity</dt><dd>Investment in privately held companies, often through a pooled fund.</dd></div><div><dt>Leveraged buyout</dt><dd>An acquisition financed substantially with debt alongside investor equity.</dd></div><div><dt>Equity</dt><dd>The owners' residual stake after obligations to creditors are accounted for.</dd></div><div><dt>EBITDA</dt><dd>Earnings before interest, taxes, depreciation and amortization; not the same as cash flow or net profit.</dd></div><div><dt>Dividend recapitalization</dt><dd>New borrowing used to finance a payout to owners rather than invest in operations.</dd></div><div><dt>Enterprise value</dt><dd>A simplified measure of the operating business's value, independent of the current financing mix.</dd></div><div><dt>Limited liability</dt><dd>A legal structure that generally limits owners' personal exposure to company obligations, subject to exceptions.</dd></div><div><dt>Roll-up</dt><dd>A strategy of buying multiple firms and combining them, potentially creating efficiencies or concentrating market power.</dd></div></dl>
+</div></section><section id="model" class="chapter reference-chapter" data-label="How the simulation works" aria-label="How the simulation works"><div class="wrap chapter-inner"><div class="edition-heading"><h2>How the simulator works.</h2><p>Review the assumptions behind the fictional business, its financial model, and the independent comparison.</p></div><p>This deliberately simplified, deterministic model is not an investment forecast. It uses millions of dollars and a fictional business with $10m sales, $2m EBITDA, $1m cash, and no debt before acquisition.</p><ul>
+<li><strong>Acquisition:</strong> loan = $12m × financing percentage; equity contribution = $13m − loan. Seller receives $12m; company receives $1m cash.</li>
+<li><strong>Demand:</strong> purchases in millions = max(0.2, 1 + 0.007 × (previous loyalty − 100) − 0.8 × price change as a fraction + market shock). Price = $10 × (1 + price change). The lag means a cost cut may boost earnings before customers react.</li>
+<li><strong>Expenses:</strong> ingredient cost = $3m × purchase volume × ingredient budget fraction. Staff = $3.3m × staffing fraction. Overhead = $1.7m × (1 − efficiency savings fraction), plus a one-time $0.15m × increment in efficiency / 20% when efficiency improves. Maintenance = $0.5m × maintenance fraction. Quality = 100 + 0.85 × change in ingredients + 0.15 × change in maintenance; service = 100 + 0.8 × change in staffing + 0.2 × change in maintenance; indexes capped at 30–120. Next loyalty = 65% of prior loyalty + 35% of weighted quality/service (55%/45%) − 10 × price change as fraction; capped at 30–120.</li>
+<li><strong>Debt:</strong> annual interest = opening debt × loan rate; scheduled principal = min(opening debt, 10% of all principal ever borrowed), with new recap principal included from the following year. Cash pays operations and capital spending, then interest, then principal. A shortfall ends the simplified simulation in financial distress; it does not predict legal bankruptcy. Actual restructuring, creditor recovery, fresh equity and insolvency procedures are excluded.</li>
+<li><strong>Borrowed dividends:</strong> a modeled lender approves up to the requested amount only when the year has no cash shortfall, interest coverage is at least 1.5× on projected post-recap debt (EBITDA / annual interest), and debt after payout does not exceed 5× current EBITDA. The company receives a new loan and immediately pays the cash to the fund, so its cash balance does not increase. This is a teaching constraint, not a real lending standard.</li>
+<li><strong>Exit:</strong> estimated equity proceeds = max(0, exit multiple × max(0, last-year EBITDA) + cash − debt), plus already paid dividends when measuring total fund returns. This treats cash as excess for simplicity, excludes transaction costs, and is not an actual transaction. Distress assumes zero exit equity for the exercise; actual recovery varies. Gross money multiple = total fund receipts / initial equity contribution, not annual return.</li>
+<li><strong>Independent baseline:</strong> same starting business, original policy, same external demand conditions and no debt. It accumulates pretax operating cash after maintenance.</li>
+<li><strong>Omitted:</strong> taxes, depreciation, working capital changes, asset sale/leasebacks, fees, inflation, ownership structures, bankruptcy recovery, hiring dynamics and individual wages. Costs and customer behavior are illustrative assumptions. Real deals may differ substantially.</li></ul></div></section><section id="sources" class="chapter reference-chapter" data-label="Research and sources" aria-label="Research and sources"><div class="wrap chapter-inner"><div class="edition-heading"><h2>Behind the explanation.</h2></div><p class="narrow">Inspired by Two Cents / PBS Digital Studios' <em>The Secret Reason Everything Is Getting Worse</em> (December 16, 2026; user-provided transcript). This is an independently written educational project, not an official Two Cents production. The café, figures, quotes on receipts, and all simulation results are fictional. Research below is separate from the example.</p>
+<ol class="sources">
+<li id="s1"><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds/private-equity" target="_blank" rel="noopener noreferrer">SEC Investor.gov — Private Equity Funds.</a><span>Fund structure, management, fees, and conflicts of interest.</span></li>
+<li id="s2"><a href="https://www.nber.org/papers/w14207" target="_blank" rel="noopener noreferrer">Kaplan &amp; Strömberg, “Leveraged Buyouts and Private Equity” (2009).</a><span>Journal of Economic Perspectives, 23(1), 121–146. Industry structure and LBO finance.</span></li>
+<li id="s3"><a href="https://www.banque-france.fr/system/files/2025-11/825117_BDF260_4_EN_LBO_Vfinale.pdf" target="_blank" rel="noopener noreferrer">Banque de France — Bulletin 260, LBO arrangements (2025).</a><span>Holding-company acquisition structure and debt financing. Structures differ by jurisdiction.</span></li>
+<li id="s4"><a href="https://www.nber.org/papers/w33435" target="_blank" rel="noopener noreferrer">Bhardwaj, Gupta &amp; Howell, “Capital Structure &amp; Firm Outcomes: Evidence from Dividend Recapitalizations in Private Equity” (2025).</a><span>NBER Working Paper 33435, revised April 2025. Debt, financial distress, wage and return effects.</span></li>
+<li id="s5"><a href="https://pubmed.ncbi.nlm.nih.gov/38147093/" target="_blank" rel="noopener noreferrer">Kannan, Bruch &amp; Song, “Changes in Hospital Adverse Events and Patient Outcomes Associated With Private Equity Acquisition” (2023).</a><span>JAMA, 330(24), 2365–2375. doi:10.1001/jama.2023.23147.</span></li>
+<li id="s6"><a href="https://doi.org/10.1093/rfs/hhad082" target="_blank" rel="noopener noreferrer">Gupta, Howell, Yannelis &amp; Gupta, “Owner Incentives and Performance in Healthcare: Private Equity Investment in Nursing Homes” (2024).</a><span>Review of Financial Studies, 37(4), 1029–1077.</span></li>
+<li id="s7"><a href="https://www.nber.org/papers/w26371" target="_blank" rel="noopener noreferrer">Davis et al., “The (Heterogenous) Economic Effects of Private Equity Buyouts” (2024 revision).</a><span>NBER Working Paper 26371. Differences across buyout categories and economic conditions.</span></li>
+<li id="s8"><a href="https://www.bmj.com/content/382/bmj-2023-075244" target="_blank" rel="noopener noreferrer">Borsa et al., “Evaluating trends in private equity ownership and impacts on health outcomes, costs, and quality: systematic review” (2023).</a><span>BMJ 382:e075244. Review of costs, quality, and health outcomes.</span></li>
+<li id="s9"><a href="https://finance.yahoo.com/news/hilton-worldwide-raises-over-2-000109834.html" target="_blank" rel="noopener noreferrer">Reuters — Hilton returns to public markets (December 2013).</a><span>Buyout, refinancing and IPO.</span></li>
+<li id="s10"><a href="https://finance.yahoo.com/news/5-billion-debt-caught-toys-050758622.html" target="_blank" rel="noopener noreferrer">Reuters — How debt caught up with Toys “R” Us (September 2017).</a><span>Debt service and Chapter 11 filing.</span></li>
+<li id="s11"><a href="https://doi.org/10.1016/j.frl.2020.101452" target="_blank" rel="noopener noreferrer">Ayash &amp; Rastad, “Leveraged buyouts and financial distress” (2021).</a><span>Finance Research Letters, 38, 101452. Evidence of greater bankruptcy risk among large U.S. public-to-private targets.</span></li>
+<li id="s12"><a href="https://doi.org/10.1111/jbfa.12042" target="_blank" rel="noopener noreferrer">“Private Equity, Buy-outs and Insolvency Risk” (2013).</a><span>Journal of Business Finance &amp; Accounting. Contrasting evidence on insolvency hazards in its population.</span></li>
+<li id="s13"><a href="https://www.bls.gov/bls/inflation.htm" target="_blank" rel="noopener noreferrer">U.S. Bureau of Labor Statistics — Statistics on Inflation and Prices.</a><span>Inflation and consumer price measurement.</span></li>
+<li id="s14"><a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-secures-settlement-private-equity-firm-antitrust-roll-scheme-case" target="_blank" rel="noopener noreferrer">FTC — Settlement with Private Equity Firm in Antitrust Roll-Up Scheme Case (2025).</a><span>Competition concerns and an agency settlement; not proof that all roll-ups are anticompetitive.</span></li>
+<li id="s15"><a href="https://www.nber.org/papers/w15952" target="_blank" rel="noopener noreferrer">Axelson et al., “Borrow Cheap, Buy High? The Determinants of Leverage and Pricing in Buyouts” (2010 working paper).</a><span>Credit-market conditions and acquisition financing/prices.</span></li>
+<li id="s16"><a href="https://www.ftc.gov/system/files/ftc_gov/pdf/FTC-2024-0022-0001-Request-for-Information-on-Consolidation-in-health-care-markets.pdf" target="_blank" rel="noopener noreferrer">FTC, DOJ &amp; HHS — Request for Information on Consolidation in Health Care Markets (2024).</a><span>Public inquiry into consolidation's consequences.</span></li>
+<li id="s17"><a href="https://doi.org/10.1080/030851400360541" target="_blank" rel="noopener noreferrer">Lazonick &amp; O'Sullivan, “Maximizing shareholder value: a new ideology for corporate governance” (2000).</a><span>Economy and Society, 29(1), 13–35. Historical analysis of changing corporate priorities.</span></li>
+</ol>
+<p class="small">This project does not reproduce the video's narration or animations. It uses its central question as inspiration, with a separate fictional example, primary research, and original interactive model. Market-wide figures in the video that could not be independently established here are deliberately not reproduced. Not investment, legal, or medical advice.</p><span class="signature">[0]</span></div></section></main><footer class="reader-footer" id="readerFooter" hidden><div class="wrap page-controls"><button id="previousPage" class="secondary turn-button" type="button"><span aria-hidden="true">←</span><span>Previous</span></button><div class="page-position"><span id="pageCounter" aria-live="polite"></span><strong id="pageName"></strong></div><button id="nextPage" class="turn-button" type="button"><span>Next</span><span aria-hidden="true">→</span></button></div></footer><script>
+"use strict";
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+const fmt=(v)=> (v < -0.004999 ? "−" : "")+"$"+Math.abs(v).toFixed(2)+"m";
+const num=(v)=>Number(v);
+const basePolicy={price:0,ingredients:100,staff:100,maintenance:100,efficiency:0,recap:0};
+const presets={
+ protect:{price:0,ingredients:110,staff:105,maintenance:120,efficiency:10,recap:0},
+ efficient:{price:5,ingredients:100,staff:100,maintenance:100,efficiency:20,recap:0},
+ extract:{price:15,ingredients:65,staff:65,maintenance:50,efficiency:20,recap:2}
+};
+let state, config, history=[];
+const ids=["price","ingredients","staff","maintenance","efficiency","recap"];
+const dealIds=["leverage","rate","multiple","market"];
+function readDeal(){
+ const leverage=num($("leverage").value)/100, rate=num($("rate").value)/100;
+ const debt=12*leverage;
+ return {leverage,rate,debt,equity:13-debt,market:$("market").value,multiple:num($("multiple").value)};
+}
+function setText(id,t){$(id).textContent=t}
+function setMoney(id,v){setText(id,fmt(v));$(id).classList.toggle("negative",v < -0.004999)}
+function renderDeal(){
+ const d=readDeal();setText("leverageOut",Math.round(d.leverage*100)+"%");setText("rateOut",Math.round(d.rate*100)+"%");setText("multipleOut",d.multiple+"×");
+ setMoney("equityBox",d.equity);setMoney("debtBox",d.debt);let e=d.equity/13*100;
+ $("equityBar").style.width=e+"%";$("debtBar").style.width=(100-e)+"%";
+ setText("equityPercent",Math.round(e)+"%");setText("debtPercent",Math.round(100-e)+"%");
+ setMoney("interestFirst",d.debt*d.rate);setMoney("principalFirst",d.debt*.10);setMoney("postDebt",1.5-d.debt*d.rate-d.debt*.10);
+}
+function policy(){return Object.fromEntries(ids.map(id=>[id,num($(id).value)]))}
+function applyPolicy(p){
+ ids.forEach(id=>{$(id).value=p[id]});
+}
+function marketShock(year,market){return market==="weak"?-.1:market==="shock"&&year===3?-.2:0}
+function calculate(s,p,c,year){
+ const price=p.price/100;
+ const volume=Math.max(.2,1+.007*(s.rep-100)-.8*price+marketShock(year,c.market));
+ const revenue=10*(1+price)*volume;
+ const ingredient=3*volume*p.ingredients/100, staff=3.3*p.staff/100, overhead=1.7*(1-p.efficiency/100)+.15*Math.max(0,p.efficiency-s.efficiency)/20;
+ const costs=ingredient+staff+overhead, ebitda=revenue-costs, maintenance=.5*p.maintenance/100;
+ const quality=clamp(100+.85*(p.ingredients-100)+.15*(p.maintenance-100),30,120);
+ const service=clamp(100+.8*(p.staff-100)+.2*(p.maintenance-100),30,120);
+ const rep=clamp(.65*s.rep+.35*(.55*quality+.45*service)-10*price,30,120);
+ const interest=s.debt*c.rate, principal=Math.min(s.debt,s.totalBorrowed*.10);
+ const free=ebitda-maintenance-interest-principal;
+ const need=interest+principal, preDebtCash=s.cash+ebitda-maintenance;
+ const interestPaid=Math.min(interest,Math.max(0,preDebtCash));
+ const principalPaid=Math.min(principal,Math.max(0,preDebtCash-interestPaid));
+ const shortfall=Math.max(0,need-preDebtCash), distressed=shortfall>1e-8;
+ const cash=Math.max(0,preDebtCash-interestPaid-principalPaid);
+ let debt=s.debt-principalPaid;
+ let recap=0;
+ if (!distressed && ebitda>0){
+   const capacity=Math.min(5*ebitda-debt,c.rate>0?ebitda/(1.5*c.rate)-debt:Infinity);
+   recap=Math.min(p.recap,Math.max(0,Math.floor((capacity+1e-9)*2)/2));
+ }
+ debt+=recap;
+ return {year,volume,revenue,costs,ebitda,maintenance,quality,service,rep,interest,principal,free,cash,debt,recap,distressed,shortfall,interestPaid,principalPaid,payouts:s.payouts+recap,efficiency:p.efficiency,totalBorrowed:s.totalBorrowed+recap,price:10*(1+price),margin:revenue>0?ebitda/revenue:0};
+}
+function baselineYear(year,c){
+ let cash=1, outcome;
+ const independent={...c,debt:0,rate:0};
+ for(let i=1;i<=year;i++){
+   outcome=calculate({cash,debt:0,totalBorrowed:0,rep:100,payouts:0,efficiency:0},basePolicy,independent,i);
+   cash=outcome.cash;
+ }
+ return outcome;
+}
+function newState(c){
+ config={...c};state={year:0,cash:1,debt:c.debt,rep:100,payouts:0,efficiency:0,totalBorrowed:c.debt,ebitda:2,finished:false,distressed:false,sold:false};
+ history=[{year:0,revenue:10,ebitda:2,margin:.2,cash:1,debt:c.debt,payouts:0,rep:100,independentCash:1,independentRep:100}];
+ applyPolicy(basePolicy);
+ $("results").hidden=true;
+ $("policyTag").textContent="Your decision";
+ message("Try a policy and review the forecast before committing. Price and budgets are always set relative to the original business.");
+ render();
+}
+function message(msg,warn=false){setText("simMessage",msg);$("simMessage").classList.toggle("warn",warn)}
+function policyLabels(){
+ const p=policy();
+ ids.forEach(id=>setText(id+"Out",id==="recap"?fmt(p[id]):(id==="price"&&p[id]>0?"+":"")+p[id]+"%"));
+ document.querySelectorAll("[data-preset]").forEach(btn=>{
+ let v=presets[btn.dataset.preset];let yes=ids.every(id=>p[id]===v[id]);
+ btn.classList.toggle("active",yes);btn.setAttribute("aria-pressed",String(yes));
+ });
+}
+function indicator(name,v){setText(name+"Index",Math.round(v));let b=$(name+"Bar");b.style.width=(clamp(v,0,120)/120*100)+"%";b.classList.toggle("down",v<90)}
+function renderPreview(){
+ policyLabels();
+ const p=policy(), n=state.finished?state:calculate(state,p,config,state.year+1);
+ setText("previewTitle",state.finished?"Final year outcome":"Year "+(state.year+1)+" preview");
+ setText("volumeNote"," · "+(n.volume||0).toFixed(2)+"m purchases × $"+(n.price||10).toFixed(2));
+ [["rev",n.revenue],["costs",-n.costs],["ebitda",n.ebitda],["maintCost",-n.maintenance],["interestDue",-n.interest],["principalDue",-n.principal],["flow",n.free],["recapApproved",n.recap],["endCash",n.cash],["endDebt",n.debt]].forEach(([id,v])=>setMoney(id,v));
+ indicator("quality",n.quality);indicator("service",n.service);indicator("loyalty",n.rep);
+ const risk=$("riskTag");risk.classList.toggle("warn",n.distressed||n.free<0);
+ risk.textContent=n.distressed?"Cash shortfall":n.free<0?"Using cash reserves":state.finished?"Recorded":"Projected";
+ let note=n.distressed?"Projected shortfall: "+fmt(n.shortfall)+". This ends the simplified run in financial distress.":p.recap>n.recap+1e-9&&!state.finished?"The modeled lender would approve only "+fmt(n.recap)+", limiting new loans based on earnings and interest coverage.":"Experience scores and investor returns are hypothetical; they are not measured causal estimates.";
+ if(state.finished&&state.distressed)note="Actual cash shortfall in this model: "+fmt(state.shortfall)+".";
+ setText("previewNote",note);
+}
+function renderCharts(){
+ const max=Math.max(1,...history.flatMap(h=>[h.cash,h.debt]));
+ const money=$("moneyChart"), rep=$("repChart");money.replaceChildren();rep.replaceChildren();
+ function group(row,values,classes,scale,container){
+    const g=document.createElement("div");g.className="bar-group";
+    const pair=document.createElement("div");pair.className="bar-pair";
+    values.forEach((val,i)=>{const b=document.createElement("i");b.className=classes[i];b.style.height=(clamp(val/scale,0,1)*100)+"%";b.title=container===money?fmt(val):Math.round(val).toString();pair.append(b)});
+    const x=document.createElement("span");x.className="x";x.textContent="Y"+row.year;
+    g.append(pair,x);container.append(g);
+ }
+ history.forEach(h=>{group(h,[h.cash,h.debt],["","alt"],max,money);group(h,[h.rep,h.independentRep],["","base"],120,rep)});
+ money.setAttribute("aria-label",history.map(h=>"Year "+h.year+": cash "+fmt(h.cash)+", debt "+fmt(h.debt)).join("; "));
+ rep.setAttribute("aria-label",history.map(h=>"Year "+h.year+": acquired loyalty "+Math.round(h.rep)+", independent "+Math.round(h.independentRep)).join("; "));
+ setText("moneyScale","Scale: $0 to "+fmt(max)+".");
+ const body=$("history");body.replaceChildren();
+ history.forEach(h=>{
+  const tr=document.createElement("tr");
+  [h.year===0?"Opening":h.year,fmt(h.revenue),fmt(h.ebitda),(h.margin*100).toFixed(1)+"%",fmt(h.cash),fmt(h.debt),fmt(h.payouts),Math.round(h.rep),fmt(h.independentCash)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});body.append(tr);
+ });
+}
+function render(){
+ setMoney("cashStat",state.cash);setMoney("debtStat",state.debt);setText("repStat",Math.round(state.rep));setMoney("payoutStat",state.payouts);
+ setText("yearLabel",state.finished?"Simulation ended":"Current decision");
+ setText("yearText",state.finished?(state.distressed?"Financial distress":state.sold?"Business sold":"Five years complete"):"Year "+(state.year+1)+" of 5");
+ setText("termsText",Math.round(config.leverage*100)+"% purchase financing · "+Math.round(config.rate*100)+"% interest");
+ setText("runYear",state.finished?"Run complete":"Run year "+(state.year+1));
+ $("runYear").disabled=state.finished;$("sell").disabled=state.finished||state.year===0;
+ ids.forEach(id=>$(id).disabled=state.finished);
+ document.querySelectorAll("[data-preset]").forEach(b=>b.disabled=state.finished);
+ renderPreview();renderCharts();
+ if(state.finished)renderResults();
+}
+function renderResults(){
+ const results=$("results");
+ results.hidden=false;results.classList.toggle("warn",state.distressed);
+ const ev=config.multiple*Math.max(0,state.ebitda);
+ const exit=state.distressed?0:Math.max(0,ev+state.cash-state.debt);
+ const proceeds=state.payouts+exit;
+ const multiple=proceeds/config.equity;
+ const b=baselineYear(state.year,config);
+ const heading=state.distressed?"The company could not meet its obligations.":state.sold?"You sold the business.":"Five years are complete.";
+ const detail=state.distressed
+  ?"The business has a modeled shortfall of "+fmt(state.shortfall)+". We assume zero new sale proceeds for this exercise. Prior distributions are retained in the calculation; actual restructurings or recoveries may change the outcome."
+  :(state.sold?"You chose to sell at the end of year "+state.year+". ":"The fund is assumed to sell at the end of year 5. ")+"Estimated enterprise value is "+fmt(ev)+". Equity proceeds add company cash and subtract company debt.";
+ results.innerHTML="<h3>"+heading+"</h3><p>"+detail+"</p>"+
+ '<div class="metrics"><div><span>Fund equity invested</span><b>'+fmt(config.equity)+'</b></div><div><span>Exit equity proceeds</span><b>'+fmt(exit)+'</b></div><div><span>Gross money multiple</span><b>'+multiple.toFixed(2)+'×</b></div></div>'+
+ '<p><strong>Fund cash received: '+fmt(proceeds)+'</strong> including '+fmt(state.payouts)+' in borrowed payouts. Gross gain / loss: '+fmt(proceeds-config.equity)+'. No fees, taxes or annualized return are included.</p>'+
+ '<p><strong>Customer loyalty:</strong> '+Math.round(state.rep)+' vs. '+Math.round(b.rep)+' for the modeled independent business. <strong>Company cash:</strong> '+fmt(state.cash)+' vs. '+fmt(b.cash)+'. <strong>Remaining debt:</strong> '+fmt(state.debt)+'. Compare these outcomes rather than treating a single return metric as the whole story.</p>';
+}
+dealIds.forEach(id=>$(id).addEventListener(id==="market"?"change":"input",renderDeal));
+ids.forEach(id=>$(id).addEventListener("input",renderPreview));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{applyPolicy(presets[b.dataset.preset]);renderPreview()}));
+$("applyDeal").addEventListener("click",()=>{newState(readDeal());setText("dealNote","Terms applied. A new simulation has started.");if (window.EconPages) window.EconPages.go("lab"); else $("lab").scrollIntoView({block:"start"});});
+$("restart").addEventListener("click",()=>newState(config));
+$("runYear").addEventListener("click",()=>{
+ if(state.finished)return;
+ let o=calculate(state,policy(),config,state.year+1),b=baselineYear(o.year,config);
+ let finished=o.distressed||o.year===5;
+ state={...o,finished,sold:false};
+ history.push({...o,independentCash:b.cash,independentRep:b.rep});
+ if(o.distressed)message("Financial distress: the business could not cover operating and scheduled financing obligations. The model stops here.",true);
+ else if(finished)message("Simulation complete. Review the exit calculation and stakeholder outcomes.");
+ else if(o.recap>0)message("Year "+o.year+": the fund received "+fmt(o.recap)+" in a debt-funded distribution. The company's debt rose by that amount after scheduled repayment.");
+ else if(o.free<0)message("Year "+o.year+": operating cash was insufficient for scheduled debt service; the reserve covered "+fmt(-o.free)+".",true);
+ else message("Year "+o.year+" complete. Review the results, then adjust next year's policy.");
+ render();
+ if(finished && window.EconPages) window.EconPages.go("ledger");
+});
+$("sell").addEventListener("click",()=>{
+ if(state.finished||state.year===0)return;
+ state.finished=true;state.sold=true;message("Business sold using the selected hypothetical exit multiple.");
+ render();
+ if(window.EconPages) window.EconPages.go("ledger");
+});
+renderDeal();newState(readDeal());
+</script>
+<script>"use strict";
+(function(){
+ const chapters=Array.from(document.querySelectorAll("#main > .chapter"));
+ const pick=document.getElementById("chapterSelect"), prev=document.getElementById("previousPage"), next=document.getElementById("nextPage");
+ const progress=document.getElementById("readerProgress"), fill=document.getElementById("readerProgressFill");
+ const counter=document.getElementById("pageCounter"), name=document.getElementById("pageName");
+ let index=0;
+ chapters.forEach(ch=>{
+  const option=document.createElement("option");option.value=ch.id;option.textContent=ch.dataset.label;pick.append(option);
+ });
+ progress.setAttribute("aria-valuemax",String(chapters.length));
+ document.getElementById("chapterPicker").hidden=false;
+ document.getElementById("readerFooter").hidden=false;
+ progress.hidden=false;
+ function chapterFor(id){
+    const target=document.getElementById(id);
+    if(!target)return null;
+    if(target===document.getElementById("main"))return {index,target:chapters[index]};
+    const ch=target.closest(".chapter");
+    const i=chapters.indexOf(ch);
+    return i>=0?{index:i,target}:null;
+ }
+ function show(i, opts={}){
+    if(!Number.isInteger(i)||i<0||i>=chapters.length)return false;
+    index=i;const ch=chapters[i], target=opts.target||ch;
+    chapters.forEach((p,k)=>{p.hidden=k!==i});
+    pick.value=ch.id;counter.textContent=(i+1)+" / "+chapters.length;name.textContent=ch.dataset.label;
+    prev.disabled=i===0;next.disabled=i===chapters.length-1;
+    fill.style.width=((i+1)/chapters.length*100)+"%";
+    progress.setAttribute("aria-valuenow",String(i+1));progress.setAttribute("aria-valuetext",ch.dataset.label);
+    if(opts.updateHash!==false){
+      const dest="#"+(target.id||ch.id);
+      if(location.hash!==dest){
+        try{window.history.pushState(null,"",dest)}catch(e){location.hash=dest}
+      }
+    }
+    if(target===ch){window.scrollTo({top:0,behavior:"instant"});}
+    else target.scrollIntoView({block:"start",behavior:"instant"});
+    if(opts.focus!==false){
+      const to=target===ch?ch.querySelector("h1,h2")||ch:target;
+      if(!to.hasAttribute("tabindex"))to.setAttribute("tabindex","-1");
+      try{to.focus({preventScroll:true})}catch(e){to.focus()}
+    }
+    return true;
+ }
+ function go(id, opts={}){
+    const found=chapterFor(id); if(!found)return false;
+    return show(found.index,{...opts,target:found.target})
+ }
+ function route(initial=false){
+    let id="";
+    try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+    if(!id||!chapterFor(id))id="intro";
+    go(id,{updateHash:false,focus:!initial});
+ }
+ window.EconPages={go,show};
+ pick.addEventListener("change",()=>go(pick.value));
+ prev.addEventListener("click",()=>show(index-1));
+ next.addEventListener("click",()=>show(index+1));
+ document.addEventListener("click",e=>{
+   const link=e.target.closest&&e.target.closest("a[href^='#']");
+   if(!link||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.button>0)return;
+   const target=link.getAttribute("href").slice(1);
+   if(chapterFor(target)){e.preventDefault();go(target);}
+ });
+ document.addEventListener("keydown",e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+   if(e.target.closest&&e.target.closest("a,button,select,input,textarea,[contenteditable=true],.table-scroll"))return;
+   if(e.key==="ArrowLeft"&&index>0){e.preventDefault();show(index-1)}
+   if(e.key==="ArrowRight"&&index<chapters.length-1){e.preventDefault();show(index+1)}
+ });
+ window.addEventListener("popstate",()=>route());
+ window.addEventListener("hashchange",()=>route());
+ route(true);
+})();
+</script></body>
+</html>
